@@ -1,6 +1,6 @@
 ---
 name: product-acceptance
-description: Build, expand or audit full-product acceptance criteria for an app, service or software project. Use for a Pigeon-style specification, persona journeys, release checks, missing edge cases, an acceptance tracker or a Hermes build handoff. Route BDD discovery, executable examples, ISTQB test design, modern model-based tests, optimized domain testing and release evidence through a shared local tracker.
+description: Build, expand or audit full-product acceptance criteria for an app, service or software project. Use for a Pigeon-style specification, persona journeys, release checks, missing edge cases, an acceptance tracker or a Hermes build handoff. Route BDD discovery, executable examples, ISTQB test design, modern model-based tests, optimized domain testing, AI application evals, LLM judges, RAG, tool-use failures, agent loop design, interruption recovery, tool approvals, spend limits and release evidence through a shared local tracker.
 ---
 
 # Product acceptance
@@ -11,7 +11,7 @@ Turn the requested product into observable tests from first contact to exit, inc
 
 ## Route the work
 
-Read the [routing guide](references/routing.md) and open the relevant linked procedures in the [catalog](references/catalog.md). For a specific technique, apply that procedure directly. For a full audit, move from scope to examples, test design, authorized verification and release evidence. For Modern Software Testing Techniques, start with the [technique selector](references/routing.md#modern-software-testing-techniques). Use the [worked examples](references/modern-examples.md) when a boundary, state or coverage result is ambiguous. Reuse the same IDs and distinguish intended behavior, measured behavior, user outcomes and owner decisions.
+Read the [routing guide](references/routing.md) and open the relevant linked procedures in the [catalog](references/catalog.md). For a specific technique, apply that procedure directly. For a full audit, move from scope to examples, test design, authorized verification and release evidence. For Modern Software Testing Techniques, start with the [technique selector](references/routing.md#modern-software-testing-techniques). Use the [worked examples](references/modern-examples.md) when a boundary, state or coverage result is ambiguous. For AI quality, use the [Evals for AI Engineers selector](references/routing.md#evals-for-ai-engineers). Start from actual traces where permitted. Keep estimated rates, individual outcomes and unexecuted proposals distinct. For agent loops and the 0→1 Loop Engineering Playbook, use the [loop selector](references/routing.md#loop-engineering-playbook) and [pattern index](references/loop-patterns.md). Reuse the same IDs and distinguish intended behavior, measured behavior, user outcomes and owner decisions.
 
 ## Steps
 

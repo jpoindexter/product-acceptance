@@ -49,3 +49,15 @@ R3,Allow a retry after failure,Brief v2 section 2,include,
 Use space-separated included IDs such as `R1 R3` in the check's source field when both obligations are exercised. Put the document references in requirements.csv. For this example, check a successful selection, force a lookup failure and compare the prior city, then retry and read back the new city. If no check cites R3 the checker reports a gap. A misleading citation can still pass structural validation. Compare each expected result to its actual source.
 
 Legacy packs retain free-text sources. To opt in, preserve a copy, add the register from assets, translate sources to IDs without losing the original citations and append the Traceability section from the brief template. Re-render and compare before adopting it. Keep custom product trackers in their existing format.
+
+## AI evaluation evidence
+
+Use one requirement ID per promise. Give a reported rate its evaluation unit, population, eligible count, excluded count, dataset split, sampling method, rubric, grader and candidate versions in the brief. Keep sensitive traces outside the pack. Link to evidence by opaque ID. A blocked or unobserved action cannot earn a pass from a convincing response. Record an explicit expected fallback for missing context or failed tools.
+
+Keep synthetic cases, regression outcomes and traffic estimates separate. For graded outputs, record the human comparison and uncertainty alongside the raw score. Passing one example cannot establish a population target. See the [worked cases](evals-examples.md).
+
+## Agent loop evidence
+
+Start with the intended user outcome and a prohibited effect. Distinguish the host’s limits from an instruction asking the model to stop. Link the request ID, operation key, attempt, candidate and authoritative receipt. Capture minimal observable events without private reasoning, secrets or customer payloads.
+
+A timeout describes an observation. Verify the destination before retrying. Record the original budget and elapsed time across restarts. A safe refusal can satisfy a protection check while the original task remains incomplete. Use the [worked cases](loop-examples.md) for examples.

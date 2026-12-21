@@ -117,7 +117,7 @@ class PackTest(unittest.TestCase):
         for name in names | {"product-acceptance"}:
             entry = self.home / "skills" / name / "SKILL.md"
             self.assertIn(f"\nname: {name}\n", entry.read_text())
-        self.assertEqual(len(names), 208)
+        self.assertEqual(len(names), 428)
         routes = (ROOT / "references/routing.md").read_text()
         routed = set(re.findall(r"`(mst-[a-z0-9-]+)`", routes))
         self.assertTrue({"mst-action-state", "mst-four-point", "mst-odt-rules"} <= routed)
@@ -129,6 +129,137 @@ class PackTest(unittest.TestCase):
                 for span in pages.split(", "):
                     first, last = map(int, span.split("–"))
                     self.assertTrue(16 <= first <= last <= 259, name)
+
+    def test_evals_catalog(self):
+        catalog = (ROOT / "references/catalog.md").read_text()
+        routes = (ROOT / "references/routing.md").read_text()
+        members = {p.parent.name: p for p in (ROOT / "skills").glob("evals-*/SKILL.md")}
+        self.assertEqual(len(members), 100)
+        self.assertFalse(set(re.findall(r"`(evals-[a-z0-9-]+)`", routes)) - members.keys())
+        chapters = set()
+        for name, skill in members.items():
+            entry = skill.read_text()
+            chapter, pages = re.search(r"chapter (\d+), PDF pages ([0-9–, ]+)\.", entry).groups()
+            chapters.add(int(chapter))
+            for span in pages.split(", "):
+                ends = list(map(int, span.split("–")))
+                self.assertTrue(16 <= ends[0] <= ends[-1] <= 223, name)
+            rows = [line for line in catalog.splitlines() if f"[`${name}`]" in line]
+            self.assertEqual(len(rows), 1, name)
+            href = re.search(r"\]\(([^)]+)\)", rows[0]).group(1)
+            self.assertTrue((ROOT / "references" / href).samefile(skill), name)
+            self.assertEqual(rows[0].strip("|").split("|")[-1].strip(), pages)
+        self.assertEqual(chapters, set(range(1, 13)))
+
+    def test_ai_examples(self):
+        examples = (ROOT / "references/evals-examples.md").read_text()
+        rows = [[s.strip() for s in line.strip("|").split("|")]
+                for line in examples.splitlines() if line.startswith("| ")]
+        counts = {r[0]: list(map(int, r[1:])) for r in rows if r[0] in ("Pass", "Fail")}
+        tp, fn = counts["Pass"]
+        fp, tn = counts["Fail"]
+        sensitivity = tp / (tp + fn)
+        specificity = tn / (tn + fp)
+        corrected = (152 / 200 + specificity - 1) / (sensitivity + specificity - 1)
+        self.assertAlmostEqual(corrected, 0.80)
+        tiers = [(float(r[0]), int(r[1]), int(r[2])) for r in rows if r[0].startswith("0.")]
+        total = correct = 0
+        feasible = []
+        for threshold, n, matches in sorted(tiers, reverse=True):
+            total += n
+            correct += matches
+            if correct / total >= 0.90:
+                feasible.append((threshold, total))
+        self.assertEqual(feasible, [(0.96, 8)])
+
+        self.accept("new", "Edition lookup")
+        brief = self.pack / "brief.md"
+        brief.write_text("# Edition lookup\n" + brief.read_text().split("## Traceability")[1])
+        with (self.pack / "coverage.csv").open() as stream:
+            areas = list(csv.reader(stream))[1:]
+        self.write("coverage.csv", [[k, q, "include" if k == "AI" else "exclude",
+                                     "" if k == "AI" else "Fixture only exercises edition evidence"]
+                                    for k, q, *_ in areas])
+        self.write("requirements.csv", [["R-EDITION", "Use the selected edition", "Brief v1", "include", ""]])
+        cases = [[key, "AI", "Edition lookup", "Reader", "R-EDITION", "first", path,
+                  given, "Ask about the selected edition", expected, proof, "open", "", "", "", "", ""]
+                 for key, path, given, expected, proof in (r for r in rows if r[0].startswith("ED-"))]
+        self.assertEqual(len(cases), 3)
+        self.write("checks.csv", cases)
+        self.accept("render")
+        self.accept("check")
+        report = (self.pack / "acceptance-criteria.md").read_text()
+        for case in cases:
+            self.assertIn(case[0], report)
+            self.assertIn(case[9], report)
+
+    def test_loop_catalog_and_pattern_index(self):
+        refs = ROOT / "references"
+        catalog = (refs / "catalog.md").read_text()
+        routes = (refs / "routing.md").read_text()
+        members = {p.parent.name: p for p in (ROOT / "skills").glob("loopeng-*/SKILL.md")}
+        self.assertEqual(len(members), 120)
+        self.assertFalse(set(re.findall(r"`(loopeng-[a-z0-9-]+)`", routes)) - members.keys())
+        chapters = set()
+        for name, path in members.items():
+            body = path.read_text()
+            section, pages = re.search(
+                r"(chapter \d+|appendix [A-G]), PDF pages ([0-9–, ]+)\.", body).groups()
+            chapters.add(section)
+            for span in pages.split(", "):
+                ends = list(map(int, span.split("–")))
+                self.assertTrue(6 <= ends[0] <= ends[-1] <= 331, name)
+            entry, = [line for line in catalog.splitlines() if f"[`${name}`]" in line]
+            self.assertTrue((refs / re.search(r"\]\(([^)]+)\)", entry).group(1)).samefile(path))
+            self.assertEqual(entry.strip("|").split("|")[-1].strip(), pages)
+        self.assertTrue({f"chapter {n}" for n in range(1, 21)} <= chapters)
+        index = (refs / "loop-patterns.md").read_text()
+        ids = []
+        for line in index.splitlines():
+            if not re.match(r"^\| \d+ ", line):
+                continue
+            number, page, link, question = (s.strip() for s in line.strip("|").split("|"))
+            ids.append(int(number))
+            self.assertTrue(284 <= int(page) <= 299)
+            name, target = re.fullmatch(r"\[`\$([a-z0-9-]+)`\]\(([^)]+)\)", link).groups()
+            self.assertTrue((refs / target).samefile(ROOT / "skills" / name / "SKILL.md"))
+            self.assertTrue(question)
+        self.assertEqual(ids, list(range(1, 101)))
+
+    def test_loop_examples(self):
+        examples = (ROOT / "references/loop-examples.md").read_text()
+        rows = [[s.strip() for s in line.strip("|").split("|")]
+                for line in examples.splitlines() if line.startswith("| ")]
+        costs = [r for r in rows if re.fullmatch(r"B\d+", r[0])]
+        self.assertEqual(len(costs), 4)
+        for key, limit, settled, outstanding, reserve, proposed, admit in costs:
+            available = int(limit) - int(settled) - int(outstanding) - int(reserve)
+            self.assertEqual(admit == "yes", proposed.isdigit() and int(proposed) <= available, key)
+        submissions = {r[0]: int(r[3]) for r in rows if re.fullmatch(r"P\d+", r[0])}
+        self.assertEqual(submissions, {"P1": 0, "P2": 0, "P3": 1, "P4": 0})
+        self.accept("new", "Print queue")
+        brief = self.pack / "brief.md"
+        brief.write_text("# Print queue\\n" + brief.read_text().split("## Traceability")[1])
+        with (self.pack / "coverage.csv").open() as stream:
+            areas = list(csv.reader(stream))[1:]
+        self.write("coverage.csv", [[k, q, "include" if k == "AUTOMATE" else "exclude",
+                                     "" if k == "AUTOMATE" else "Only submission in scope"]
+                                    for k, q, *_ in areas])
+        self.write("requirements.csv", [
+            ["R-ONCE", "Queue the approved revision at most once", "Fixture 1", "include", ""],
+            ["R-RESUME", "Reconcile a lost reply", "Fixture 1", "include", ""]])
+        checks = [[key, "AUTOMATE", "Queue one job", "Print operator", source, "first", path,
+                   given, action, result, proof, "open", "", "", "", "", ""]
+                  for key, source, path, given, action, result, proof in
+                  (r for r in rows if r[0].startswith("PR-"))]
+        self.assertEqual(len(checks), 4)
+        self.write("checks.csv", checks)
+        self.accept("render")
+        self.accept("check")
+        report = (self.pack / "acceptance-criteria.md").read_text()
+        for row in checks:
+            self.assertIn(row[0], report)
+            self.assertIn(row[9], report)
 
     def test_modern_examples_expose_wrong_decisions(self):
         examples = (ROOT / "references/modern-examples.md").read_text()

@@ -54,3 +54,42 @@ The final pass found no additional distinct task with its own decision or delive
 Keep using the existing ISTQB workflows for test planning, traceability, ordinary partitions, Each Choice, basic state coverage, defect reports and test completion. Use the BDD workflows for discovery, Gherkin and binding executable examples. New procedures focus on choosing models, exercising interactions, identifying missing witnesses and reducing failures. They are original practical adaptations. The book's reported detection rates are specific to its examples.
 
 Boundary procedures assume a known precision, valid domain and reachable inputs. Verify the wording and the comparison independently, especially at equality. For example, the verbal and symbolic limits on PDF page 170 disagree about equality. Do not silently adopt either version as product policy. High coverage under a chosen fault model cannot establish correctness, safety certification or release authorization.
+
+## Evals for AI Engineers
+
+Shreya Shankar and Hamel Husain, *Evals for AI Engineers: Systematically Measuring and Improving AI Applications*, O’Reilly, first edition, October 2026. The supplied 247-page file includes 12 chapters, bibliography, index and colophon. The [catalog](catalog.md#evals-for-ai-engineers) groups 100 original procedures by chapter and lists one-based PDF pages. These are practical adaptations, including conservative handling of missing observations and unstable estimates.
+
+The full text layer was screened programmatically with targeted reading of procedures, examples and limitations. Unlimited OCR ran locally on all 32 pages with embedded images, including the cover. PDF pages 1, 3, 10, 22, 26, 52, 54, 74, 96, 104, 109, 110, 118, 130, 132, 138, 140, 147, 149, 156, 166, 175, 182, 189, 191, 192, 193, 195, 196, 212, 214 and 216 were processed. Some diagrams produced only captions. Figures on pages 54, 74, 130, 156, 191, 195 and 216 were also inspected visually.
+
+| Pass | Search for distinct decisions or outputs | Added |
+|---|---|---:|
+| 1 | Core workflows across all twelve chapters | 66 |
+| 2 | Gaps in sections, footnotes, implementation guidance and troubleshooting | 21 |
+| 3 | Decision points in examples, review practices and index entries | 9 |
+| 4 | Counterexamples involving judge bias, conversation context, product outcomes and changing criteria | 4 |
+| 5 | Reconcile body headings, remaining page spans, candidate sentences, figures, index and neighboring skills | 0 |
+
+The final pass matched 199 body heading spans to workflow pages or their parent procedures. This is a coverage check. It cannot prove that every nuance was identified. The application context on page 20 informs the improvement loop. Iterative retrieval on page 145 fits the retrieval and loop checks. Part dividers, background on training, repeated examples, isolated terminology, research directions and vendor-specific syntax do not require new commands.
+
+Keep `aops-evaluate` for the agent’s actual task outcome, `istqb-baseline` for the general test configuration and `mst-flaky-window` for timing-dependent reproduction. The new family addresses AI-specific measurements, including prompt and retrieval effects, label instability and uncertainty in estimated rates. The [worked cases](evals-examples.md) use invented data. No production service, model or judge was qualified by creating the pack.
+
+## Loop Engineering Playbook
+
+Valenx Press, *The 0→1 Loop Engineering Playbook*, 2026 edition. The supplied 335-page PDF contains 20 chapters and seven appendices. The [120 procedures](catalog.md#loop-engineering-playbook) are original acceptance-oriented adaptations. References use one-based PDF pages including the cover. The [100-pattern index](loop-patterns.md) maps numbered entries to runnable skill instructions, with related entries sharing one decision procedure.
+
+The full PDF was screened programmatically using its text layer, page by page, with targeted reading of methods, worked decisions, code structure, exercises, tables and appendices. Unlimited OCR ran locally on rendered pages 1, 3, 7, 30, 42, 51, 70, 79, 89, 101, 125, 144, 162, 178, 195, 210, 224, 237, 248, 258, 273, 278, 289, 300, 313, 319 and 335. These include both pages with embedded images and selected text, table and code pages. The book’s snippets were treated as source material and were not executed.
+
+| Pass | Material reconciled | Added |
+|---|---|---:|
+| 1 | Core methods and decisions in chapters 1–20 | 63 |
+| 2 | Frameworks, pattern details, migration and example architectures | 28 |
+| 3 | Exercises, test scenarios and interview practice | 20 |
+| 4 | Case studies, incident decisions and release artifacts | 7 |
+| 5 | Cumulative data exposure and usage metering in implementation examples | 2 |
+| 6 | Page coverage, 66 scored walkthrough headings, exercises, glossary, code entry points, pattern IDs and neighboring skills | 0 |
+
+No further distinct workflow surfaced on the final pass. Coverage checks can miss nuance. Source page spans indicate where a procedure is informed by the playbook, not that every sentence in an adaptation occurs there. The table on pages 278–283 is repeated in detail on pages 284–299. Appendices D and E supply terminology and resources. Appendix F’s numbered prompts in this file run from Q1 to Q15 despite its larger advertised count. They inform the interview and engineering procedures. The [routing guide](routing.md#framework-and-template-index) covers all five frameworks and eight template use cases.
+
+Pattern IDs map to 55 distinct destinations. Eight entries reuse Evals skills for grading, safety, consistency, confidence, model choice, batching and token limits. The pack’s `aops-evaluate` covers outcome verification. External Agent Operations, loop readiness and replay skills are optional. The new family focuses on designing and testing concrete agent controls. Existing suite instructions and authority remain in force.
+
+Numbers in the book about providers, salaries, costs, thresholds and performance are illustrative. No vendor capability, savings or release readiness is inferred from them. An approval timeout cannot grant permission. The examples use fictional data and no source PDF, extracted text or book implementations are distributed.

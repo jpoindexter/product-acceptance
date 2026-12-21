@@ -4,7 +4,7 @@ A Codex toolkit for turning a product brief, design, or existing application int
 
 Use it for native and web apps, services, internal tools, and AI-operated products.
 
-Start with `$product-acceptance`. The [command catalog](references/catalog.md) contains 81 BDD workflows, 53 ISTQB-informed testing workflows, 67 [Modern Software Testing Techniques workflows](references/catalog.md#modern-software-testing-techniques) and seven companion skills. With the main runner that makes 209 commands. See the [routing guide](references/routing.md) and [extraction notes](references/sources.md).
+Start with `$product-acceptance`. The [command catalog](references/catalog.md) contains 81 BDD workflows, 53 ISTQB-informed testing workflows, 67 [Modern Software Testing Techniques workflows](references/catalog.md#modern-software-testing-techniques), 100 [Evals for AI Engineers workflows](references/catalog.md#evals-for-ai-engineers), 120 [Loop Engineering workflows](references/catalog.md#loop-engineering-playbook) and seven companion skills. With the main runner that makes 429 commands. See the [routing guide](references/routing.md) and [extraction notes](references/sources.md).
 
 ## Install for Codex
 
@@ -50,6 +50,28 @@ $mst-delta-debug Reduce an input that reliably breaks our local importer.
 ```
 
 See the [worked examples](references/modern-examples.md) for what the checks should distinguish. Existing installations can run `python3 scripts/install.py` from the updated checkout.
+
+### AI evaluation examples
+
+```text
+$product-acceptance Audit our AI assistant from the supplied traces and draft release checks.
+$evals-open-code Find the first observable failure in each conversation.
+$evals-calibrate-judge Compare the grader with independent human labels.
+$evals-transition-heatmap Find the step where tool workflows first fail.
+```
+
+Use the [AI evaluation selector](references/routing.md#evals-for-ai-engineers) to choose a procedure. The [worked cases](references/evals-examples.md) cover judge errors, retrieval, tool use and model escalation. These are instructions for an agent. The installer does not connect to a model or upload traces.
+
+### Agent loops
+
+```text
+$product-acceptance Audit an agent that resumes work after a timeout.
+$loopeng-spec Turn our goal into a bounded loop with independent checks.
+$loopeng-unknown-write Determine whether we can safely retry the interrupted action.
+$loopeng-spend-reserve Check that parallel jobs leave enough budget to report results.
+```
+
+The [loop selector](references/routing.md#loop-engineering-playbook) covers the 2026 playbook. Find [all 100 numbered patterns](references/loop-patterns.md), [worked checks](references/loop-examples.md) and [source coverage](references/sources.md#loop-engineering-playbook). The skills guide design and testing. Installing them does not create background jobs, grant tools or enforce runtime limits.
 
 ## Coverage
 

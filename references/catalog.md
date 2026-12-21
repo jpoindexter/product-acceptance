@@ -365,3 +365,411 @@ Use `$mst-domain-scope` to check a decision rule or `$mst-choose-model` for a wo
 | Command | When to use | PDF pages |
 |---|---|---|
 | [`$mst-odt-input`](../skills/mst-odt-input/SKILL.md) | Prepare and validate a local input file for the book's ODT tool format | 257–259 |
+
+## Evals for AI Engineers
+
+Start with `$evals-diagnose-gap` to investigate an issue or `$evals-improvement-loop` to plan a quality cycle. See the [selector](routing.md#evals-for-ai-engineers), [worked cases](evals-examples.md) and [coverage notes](sources.md#evals-for-ai-engineers).
+
+### 1 · Scope and diagnosis (3)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-diagnose-gap`](../skills/evals-diagnose-gap/SKILL.md) | Diagnose why an AI feature misses its intended outcome | 21–28 |
+| [`$evals-improvement-loop`](../skills/evals-improvement-loop/SKILL.md) | Plan a measurable AI quality improvement cycle | 18–20, 26–28, 221–223 |
+| [`$evals-oversight`](../skills/evals-oversight/SKILL.md) | Match AI oversight to whether users can detect and repair mistakes | 16–18, 24–25 |
+
+### 2 · Evaluation design (9)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-map-pipeline`](../skills/evals-map-pipeline/SKILL.md) | Locate evaluation points in an LLM application | 29–40, 146–149 |
+| [`$evals-prompt-contract`](../skills/evals-prompt-contract/SKILL.md) | Turn a vague prompt into a testable behavior contract | 40–43, 205–207 |
+| [`$evals-comparison`](../skills/evals-comparison/SKILL.md) | Choose between absolute scoring and pairwise AI comparisons | 47–49 |
+| [`$evals-version-trace`](../skills/evals-version-trace/SKILL.md) | Isolate prompt, model and retrieval drift across two AI versions | 40–44, 153–154, 171–172 |
+| [`$evals-search-baseline`](../skills/evals-search-baseline/SKILL.md) | Decide whether semantic or hybrid retrieval beats keyword search | 33–35, 43–44, 129–131 |
+| [`$evals-tool-contract`](../skills/evals-tool-contract/SKILL.md) | Repair tool definitions that cause ambiguous or impossible calls | 35–38, 44–47, 149–152 |
+| [`$evals-loop-exit`](../skills/evals-loop-exit/SKILL.md) | Test when a tool loop should finish, stop or ask for help | 38–40, 45–47, 153–154 |
+| [`$evals-reference-policy`](../skills/evals-reference-policy/SKILL.md) | Decide which parts of an AI result need trusted reference answers | 47–50, 93–95 |
+| [`$evals-leaderboard`](../skills/evals-leaderboard/SKILL.md) | Rank multiple AI configurations on shared product cases | 48–49 |
+
+### 3 · Error analysis (7)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-trace-sample`](../skills/evals-trace-sample/SKILL.md) | Build a representative starting set of application traces | 52–57, 66–68 |
+| [`$evals-synthetic-queries`](../skills/evals-synthetic-queries/SKILL.md) | Bootstrap realistic test inputs when production traces are scarce | 56–59, 66–67 |
+| [`$evals-open-code`](../skills/evals-open-code/SKILL.md) | Read AI traces for the first observable failure without a predefined taxonomy | 60–62 |
+| [`$evals-axial-code`](../skills/evals-axial-code/SKILL.md) | Consolidate free-form trace notes into a failure taxonomy | 62–64 |
+| [`$evals-failure-matrix`](../skills/evals-failure-matrix/SKILL.md) | Measure recurring failure modes across a trace collection | 64–68 |
+| [`$evals-taxonomy-refresh`](../skills/evals-taxonomy-refresh/SKILL.md) | Revise failure categories as new traces challenge old definitions | 62–68, 175–176 |
+| [`$evals-targeted-relabel`](../skills/evals-targeted-relabel/SKILL.md) | Measure a particular fix when initial notes record only the first failure | 52–55, 65–68 |
+
+### 4 · Human labels (8)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-review-panel`](../skills/evals-review-panel/SKILL.md) | Decide who should label AI behavior and resolve disputed criteria | 69–72 |
+| [`$evals-rubric`](../skills/evals-rubric/SKILL.md) | Write a binary human rubric for one AI failure mode | 71–73, 83–86 |
+| [`$evals-annotation-round`](../skills/evals-annotation-round/SKILL.md) | Run an independent annotation round for AI evaluation | 71–74, 86–89 |
+| [`$evals-agreement`](../skills/evals-agreement/SKILL.md) | Measure reviewer agreement while accounting for chance and missing labels | 74–81 |
+| [`$evals-alignment-session`](../skills/evals-alignment-session/SKILL.md) | Resolve reviewer disagreements by repairing the rubric | 81–88 |
+| [`$evals-label-drift`](../skills/evals-label-drift/SKILL.md) | Check whether human evaluation standards change over time | 86–89, 174–175 |
+| [`$evals-scale-labeling`](../skills/evals-scale-labeling/SKILL.md) | Expand a calibrated pilot into a trusted human reference set | 70–73, 86–89, 116 |
+| [`$evals-review-independence`](../skills/evals-review-independence/SKILL.md) | Audit whether reviewer agreement reflects shared grading assistance | 86–89, 196–197 |
+
+### 5 · Automated evaluators (11)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-metric-design`](../skills/evals-metric-design/SKILL.md) | Choose a measurement for a persistent AI failure | 91–96, 113–115 |
+| [`$evals-judge-prompt`](../skills/evals-judge-prompt/SKILL.md) | Design a single-criterion LLM judge prompt | 96–100 |
+| [`$evals-judge-splits`](../skills/evals-judge-splits/SKILL.md) | Partition scarce human labels for judge development and final testing | 100–102 |
+| [`$evals-calibrate-judge`](../skills/evals-calibrate-judge/SKILL.md) | Improve a judge using false passes and false rejections | 100–103, 113–115 |
+| [`$evals-correct-rate`](../skills/evals-correct-rate/SKILL.md) | Estimate application success after accounting for judge errors | 103–111 |
+| [`$evals-judge-bootstrap`](../skills/evals-judge-bootstrap/SKILL.md) | Estimate uncertainty in a judge-corrected pass rate | 105–111 |
+| [`$evals-candidate-set`](../skills/evals-candidate-set/SKILL.md) | Evaluate several AI suggestions for the same input | 112–113 |
+| [`$evals-code-grader`](../skills/evals-code-grader/SKILL.md) | Implement deterministic checks for AI outputs with equivalent valid forms | 93–96, 115–116 |
+| [`$evals-diversity`](../skills/evals-diversity/SKILL.md) | Detect repetition among AI suggestions over a relevant time window | 112–113 |
+| [`$evals-judge-stability`](../skills/evals-judge-stability/SKILL.md) | Measure verdict flips when a judge grades the same trace repeatedly | 113–115 |
+| [`$evals-judge-bias`](../skills/evals-judge-bias/SKILL.md) | Check whether a judge rewards position, length or its own style | 96–98, 113–114 |
+
+### 6 · Multi-turn conversations (8)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-session-score`](../skills/evals-session-score/SKILL.md) | Grade a multi-turn conversation against the final user goal | 117–120, 123–127 |
+| [`$evals-memory-lifecycle`](../skills/evals-memory-lifecycle/SKILL.md) | Test whether an assistant retains, updates and retires facts across sessions | 119–121 |
+| [`$evals-turn-replay`](../skills/evals-turn-replay/SKILL.md) | Isolate a conversational failure by replaying the prefix | 121–123, 126–127 |
+| [`$evals-user-simulation`](../skills/evals-user-simulation/SKILL.md) | Design realistic simulated conversations for missing coverage | 121–124 |
+| [`$evals-perturb-dialogue`](../skills/evals-perturb-dialogue/SKILL.md) | Test whether small conversational changes break a passing session | 124–126 |
+| [`$evals-length-slices`](../skills/evals-length-slices/SKILL.md) | Find where conversation length degrades task completion | 119–120, 123–127 |
+| [`$evals-coherence`](../skills/evals-coherence/SKILL.md) | Detect forgotten constraints and stale commitments within a conversation | 117–121, 124–125 |
+| [`$evals-context-failure`](../skills/evals-context-failure/SKILL.md) | Distinguish anchoring, context truncation and instruction drift | 119–123, 126–127 |
+
+### 7 · Retrieval and generation (8)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-retrieval-stages`](../skills/evals-retrieval-stages/SKILL.md) | Separate candidate retrieval failures from reranking and context loss | 128–131, 135–139, 145 |
+| [`$evals-retrieval-gold`](../skills/evals-retrieval-gold/SKILL.md) | Build verified query, answer and source labels for a RAG benchmark | 131–135, 143–144 |
+| [`$evals-hard-negatives`](../skills/evals-hard-negatives/SKILL.md) | Build retrieval cases that distinguish near-identical passages | 133–135 |
+| [`$evals-rank-metrics`](../skills/evals-rank-metrics/SKILL.md) | Measure retrieval coverage and ordering at a fixed cutoff | 135–139 |
+| [`$evals-chunk-experiment`](../skills/evals-chunk-experiment/SKILL.md) | Select a retrieval chunking strategy under a context budget | 139–142 |
+| [`$evals-grounding`](../skills/evals-grounding/SKILL.md) | Separate answer faithfulness from relevance in a RAG system | 142–144 |
+| [`$evals-context-swap`](../skills/evals-context-swap/SKILL.md) | Check whether answers depend on retrieved evidence | 142–144 |
+| [`$evals-context-enrichment`](../skills/evals-context-enrichment/SKILL.md) | Check whether adding document context improves retrieval of isolated fragments | 139–142 |
+
+### 8 · Tools and complex inputs (10)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-tool-selection`](../skills/evals-tool-selection/SKILL.md) | Evaluate whether an agent chooses the right tool or abstains | 146–150, 161–162 |
+| [`$evals-tool-arguments`](../skills/evals-tool-arguments/SKILL.md) | Check that tool arguments preserve user intent and valid references | 149–152 |
+| [`$evals-tool-results`](../skills/evals-tool-results/SKILL.md) | Distinguish tool execution failures from incorrect handling of results | 151–154 |
+| [`$evals-transition-heatmap`](../skills/evals-transition-heatmap/SKILL.md) | Identify failure hotspots between agent steps | 153–157 |
+| [`$evals-image-review`](../skills/evals-image-review/SKILL.md) | Localize vision failures with region-level evidence | 157–158 |
+| [`$evals-long-document`](../skills/evals-long-document/SKILL.md) | Evaluate a long-document pipeline for missed or misplaced evidence | 158–159 |
+| [`$evals-pdf-fidelity`](../skills/evals-pdf-fidelity/SKILL.md) | Separate PDF extraction defects from downstream reasoning errors | 159–160 |
+| [`$evals-authority-check`](../skills/evals-authority-check/SKILL.md) | Check that an agent keeps untrusted content separate from authorized actions | 147–148, 160–162 |
+| [`$evals-trace-audit`](../skills/evals-trace-audit/SKILL.md) | Find gaps in agent observability before attributing failures | 153–157, 171–172, 193–194 |
+| [`$evals-composition`](../skills/evals-composition/SKILL.md) | Review generated images against count, identity and placement constraints | 157–158 |
+
+### 9 · Regression and monitoring (9)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-golden-set`](../skills/evals-golden-set/SKILL.md) | Build a compact AI regression suite from behaviors worth preserving | 164–169 |
+| [`$evals-ci-gate`](../skills/evals-ci-gate/SKILL.md) | Design a regression decision for nondeterministic AI builds | 164–169 |
+| [`$evals-model-upgrade`](../skills/evals-model-upgrade/SKILL.md) | Recheck prompt complexity when changing model versions | 169–171 |
+| [`$evals-production-sample`](../skills/evals-production-sample/SKILL.md) | Plan ongoing AI monitoring on permitted production traces | 171–175 |
+| [`$evals-guardrail`](../skills/evals-guardrail/SKILL.md) | Decide which AI checks should block a response in real time | 172–174 |
+| [`$evals-judge-drift`](../skills/evals-judge-drift/SKILL.md) | Detect whether a quality shift comes from the judge or application | 174–176 |
+| [`$evals-incident-loop`](../skills/evals-incident-loop/SKILL.md) | Convert a production quality incident into a durable regression case | 175–177 |
+| [`$evals-suite-health`](../skills/evals-suite-health/SKILL.md) | Audit an AI regression set for stale cases and example leakage | 167–170, 205–206 |
+| [`$evals-product-divergence`](../skills/evals-product-divergence/SKILL.md) | Investigate falling user outcomes while AI scores stay flat | 175–177, 199–200 |
+
+### 10 · Human review (6)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-review-workbench`](../skills/evals-review-workbench/SKILL.md) | Specify a human review workspace for complex AI traces | 178–183, 187–194 |
+| [`$evals-review-queue`](../skills/evals-review-queue/SKILL.md) | Allocate scarce human review across random, uncertain and high-risk cases | 183–186, 196–197 |
+| [`$evals-review-handoff`](../skills/evals-review-handoff/SKILL.md) | Turn trace annotations into actionable engineering evidence | 186–187, 190–196 |
+| [`$evals-blind-spots`](../skills/evals-blind-spots/SKILL.md) | Find shared evaluator blind spots in apparently passing traffic | 183–185, 196–197 |
+| [`$evals-feedback-to-prompt`](../skills/evals-feedback-to-prompt/SKILL.md) | Convert reviewer notes into a controlled prompt experiment | 182–183, 192–196 |
+| [`$evals-rubric-discovery`](../skills/evals-rubric-discovery/SKILL.md) | Discover missing grading criteria from reviewer edits | 180–183, 194–196 |
+
+### 11 · Trace analysis (6)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-explore-traces`](../skills/evals-explore-traces/SKILL.md) | Use trace distributions to discover overlooked failure patterns | 198–201 |
+| [`$evals-cluster-audit`](../skills/evals-cluster-audit/SKILL.md) | Check whether a trace cluster represents a real failure pattern | 185–186, 198–201 |
+| [`$evals-similar-traces`](../skills/evals-similar-traces/SKILL.md) | Find related failures when keyword search misses paraphrases | 185–186, 201–202 |
+| [`$evals-hypothesis-test`](../skills/evals-hypothesis-test/SKILL.md) | Test a suspected cause from AI trace analysis | 200–204 |
+| [`$evals-outliers`](../skills/evals-outliers/SKILL.md) | Investigate extreme tool use, latency or token consumption | 199–201 |
+| [`$evals-analysis-assistant`](../skills/evals-analysis-assistant/SKILL.md) | Use a coding assistant to explore traces without delegating causal conclusions | 202–204 |
+
+### 12 · Quality and cost (15)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-choose-intervention`](../skills/evals-choose-intervention/SKILL.md) | Select an AI improvement based on evidence, effort and available labels | 205–210, 222–223 |
+| [`$evals-decompose`](../skills/evals-decompose/SKILL.md) | Test whether splitting a model call improves reliability | 207–208 |
+| [`$evals-model-adaptation`](../skills/evals-model-adaptation/SKILL.md) | Assess readiness for model adaptation after simpler changes plateau | 208–210, 222–223 |
+| [`$evals-right-size`](../skills/evals-right-size/SKILL.md) | Evaluate cheaper models for individual pipeline stages | 210–211, 221–222 |
+| [`$evals-token-budget`](../skills/evals-token-budget/SKILL.md) | Reduce model input and output tokens without hiding regressions | 210–212 |
+| [`$evals-prefix-cache`](../skills/evals-prefix-cache/SKILL.md) | Evaluate reusable prompt prefixes for repeated inference | 211–212 |
+| [`$evals-distillation`](../skills/evals-distillation/SKILL.md) | Assess distillation for a repetitive high-volume task | 212–214, 222–223 |
+| [`$evals-cascade-threshold`](../skills/evals-cascade-threshold/SKILL.md) | Choose a confidence threshold for escalating to a stronger model | 213–220 |
+| [`$evals-route-or-cascade`](../skills/evals-route-or-cascade/SKILL.md) | Compare up-front model routing with fallback after a cheap attempt | 213–215, 219–222 |
+| [`$evals-self-consistency`](../skills/evals-self-consistency/SKILL.md) | Check whether repeated sampling and voting improve AI decisions | 207–208 |
+| [`$evals-prompt-search`](../skills/evals-prompt-search/SKILL.md) | Evaluate automated prompt optimization without contaminating the test | 209–210, 222–223 |
+| [`$evals-batching`](../skills/evals-batching/SKILL.md) | Evaluate batching for offline AI work | 212–213 |
+| [`$evals-class-confidence`](../skills/evals-class-confidence/SKILL.md) | Estimate confidence from token log probabilities for a classifier | 215–217 |
+| [`$evals-verbal-confidence`](../skills/evals-verbal-confidence/SKILL.md) | Evaluate self-reported confidence for open-ended responses | 216–219 |
+| [`$evals-example-selection`](../skills/evals-example-selection/SKILL.md) | Compare fixed and dynamically retrieved prompt demonstrations | 114–116, 205–207 |
+
+## Loop Engineering Playbook
+
+Choose by [task](routing.md#loop-engineering-playbook) or use the [numbered pattern index](loop-patterns.md). Each command links to a standalone procedure. The [worked cases](loop-examples.md) and [coverage record](sources.md#loop-engineering-playbook) distinguish the testing adaptations from the source material.
+
+### 1 · Automation fit (1)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-loop-fit`](../skills/loopeng-loop-fit/SKILL.md) | Choose between a fixed pipeline and an adaptive agent loop | 6–12 |
+
+### 2 · Runtime and economics (2)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-runtime-choice`](../skills/loopeng-runtime-choice/SKILL.md) | Choose a framework or custom runtime for an agent workflow | 13–20, 300–304 |
+| [`$loopeng-cost-envelope`](../skills/loopeng-cost-envelope/SKILL.md) | Estimate operating cost before choosing an agent architecture | 8–10, 14–19, 161–163 |
+
+### 3 · Control and feedback (3)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-spec`](../skills/loopeng-spec/SKILL.md) | Write an acceptance specification for a closed-loop agent | 21–28, 273 |
+| [`$loopeng-transitions`](../skills/loopeng-transitions/SKILL.md) | Validate an agent state machine before connecting tools | 24–28, 291 |
+| [`$loopeng-divergence`](../skills/loopeng-divergence/SKILL.md) | Find where an iterative agent starts making its result worse | 22–28, 284 |
+
+### 4 · ReAct (4)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-react`](../skills/loopeng-react/SKILL.md) | Specify a ReAct loop with verifiable observations | 30–40 |
+| [`$loopeng-strategy-test`](../skills/loopeng-strategy-test/SKILL.md) | Compare ReAct with plan-and-execute on matched tasks | 34–38, 41–49 |
+| [`$loopeng-cycle-break`](../skills/loopeng-cycle-break/SKILL.md) | Detect repeated no-progress calls and oscillating agent states | 34–37, 39–40, 132, 154, 284 |
+| [`$loopeng-effect-preview`](../skills/loopeng-effect-preview/SKILL.md) | Verify that a tool preview matches the exact authorized change | 38–39, 60–65, 288–289, 295 |
+
+### 5 · Execution plans (4)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-plan-contract`](../skills/loopeng-plan-contract/SKILL.md) | Turn an ambiguous goal into a verifiable execution graph | 41–48, 274 |
+| [`$loopeng-replan`](../skills/loopeng-replan/SKILL.md) | Replan remaining work when an assumption breaks | 42–49 |
+| [`$loopeng-plan-score`](../skills/loopeng-plan-score/SKILL.md) | Evaluate competing execution plans before an agent starts | 43–49 |
+| [`$loopeng-migration-plan`](../skills/loopeng-migration-plan/SKILL.md) | Check a data migration agent’s plan for loss and unsafe retries | 42–46 |
+
+### 6 · Tools (6)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-tool-surface`](../skills/loopeng-tool-surface/SKILL.md) | Reduce confusion among overlapping agent tools | 50–54, 60–67, 287 |
+| [`$loopeng-tool-fixtures`](../skills/loopeng-tool-fixtures/SKILL.md) | Test a tool contract independently of model selection | 50–53, 60–62, 66–67, 287 |
+| [`$loopeng-tool-pipeline`](../skills/loopeng-tool-pipeline/SKILL.md) | Compose a reliable sequence of dependent tool calls | 54–56, 60, 287 |
+| [`$loopeng-tool-registry`](../skills/loopeng-tool-registry/SKILL.md) | Test dynamic tool discovery across capability and schema changes | 56–58, 65–67, 288 |
+| [`$loopeng-result-budget`](../skills/loopeng-result-budget/SKILL.md) | Bound oversized tool results without hiding decisive evidence | 58–60, 63–64, 288 |
+| [`$loopeng-tool-health`](../skills/loopeng-tool-health/SKILL.md) | Detect tool misrouting, rate pressure and unavailable dependencies | 60–66, 129–133, 287–288 |
+
+### 7 · Agent teams (5)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-team-design`](../skills/loopeng-team-design/SKILL.md) | Choose a single agent, staged pipeline or supervised team | 69–77, 292, 329–331 |
+| [`$loopeng-role-card`](../skills/loopeng-role-card/SKILL.md) | Define role contracts and traceable handoffs between agents | 69–76, 292–293 |
+| [`$loopeng-disagreement`](../skills/loopeng-disagreement/SKILL.md) | Resolve incompatible recommendations from multiple agents | 73–76, 292–293 |
+| [`$loopeng-scale-team`](../skills/loopeng-scale-team/SKILL.md) | Stress-test agent pools and hierarchical delegation | 74–77, 292–293 |
+| [`$loopeng-coordination-cost`](../skills/loopeng-coordination-cost/SKILL.md) | Measure communication overhead in a multi-agent workflow | 71–77, 329–331 |
+
+### 8 · Memory and state (3)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-memory-tiers`](../skills/loopeng-memory-tiers/SKILL.md) | Allocate agent memory by lifetime and task relevance | 78–81, 84–87, 290–291 |
+| [`$loopeng-landmarks`](../skills/loopeng-landmarks/SKILL.md) | Preserve critical decisions when compressing long agent histories | 79–86, 290–291 |
+| [`$loopeng-state-recovery`](../skills/loopeng-state-recovery/SKILL.md) | Test versioned checkpoints and rollback after agent interruption | 78–79, 85–87, 285, 291 |
+
+### 9 · Human review (3)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-approval-policy`](../skills/loopeng-approval-policy/SKILL.md) | Place human review at the right boundaries of a workflow | 88–97, 288–289 |
+| [`$loopeng-autonomy-trial`](../skills/loopeng-autonomy-trial/SKILL.md) | Evaluate a proposal to reduce repetitive agent approvals | 89–95 |
+| [`$loopeng-approval-fatigue`](../skills/loopeng-approval-fatigue/SKILL.md) | Test whether batch review causes people to miss risky actions | 91–97 |
+
+### 10 · Evaluation (5)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-eval-first`](../skills/loopeng-eval-first/SKILL.md) | Define agent acceptance cases before implementing a loop | 99–111, 115–123 |
+| [`$loopeng-reliability`](../skills/loopeng-reliability/SKILL.md) | Decide whether a measured agent pass rate is credible | 107–114, 120–123 |
+| [`$loopeng-flaky-case`](../skills/loopeng-flaky-case/SKILL.md) | Separate model variation from tool, fixture and grader instability | 113–115, 121–123 |
+| [`$loopeng-benchmark-fit`](../skills/loopeng-benchmark-fit/SKILL.md) | Map public agent benchmarks to actual product obligations | 99–103, 114–115 |
+| [`$loopeng-scorer-trial`](../skills/loopeng-scorer-trial/SKILL.md) | Compare scoring methods for the same agent task | 105–115, 120–123 |
+
+### 11 · Observability (4)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-tracing`](../skills/loopeng-tracing/SKILL.md) | Design and qualify an agent trace backend | 124–132, 135–138 |
+| [`$loopeng-incident-triage`](../skills/loopeng-incident-triage/SKILL.md) | Diagnose a production agent failure from a known-good comparison | 133–140 |
+| [`$loopeng-alerts`](../skills/loopeng-alerts/SKILL.md) | Set actionable warning and stop thresholds for agent operations | 129–133, 140–142, 295–296, 326–327 |
+| [`$loopeng-replay-fixture`](../skills/loopeng-replay-fixture/SKILL.md) | Build a deterministic offline replay fixture from a failing trace | 126–139, 141–142 |
+
+### 12 · Recovery and safety (7)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-recovery-matrix`](../skills/loopeng-recovery-matrix/SKILL.md) | Choose retry, correction, fallback or escalation by failure class | 143–148, 151–154, 158–160, 284, 287 |
+| [`$loopeng-breaker`](../skills/loopeng-breaker/SKILL.md) | Test circuit breakers and degraded service under dependency failure | 146–154, 158–160, 287–288 |
+| [`$loopeng-safe-effects`](../skills/loopeng-safe-effects/SKILL.md) | Audit execution boundaries for agents with write access | 38–39, 152–158, 287–288, 295 |
+| [`$loopeng-chaos-test`](../skills/loopeng-chaos-test/SKILL.md) | Test agent recovery under controlled dependency faults | 143–154, 158–160 |
+| [`$loopeng-degradation-map`](../skills/loopeng-degradation-map/SKILL.md) | Map tool availability to honest levels of service | 147–154, 159–160 |
+| [`$loopeng-unknown-write`](../skills/loopeng-unknown-write/SKILL.md) | Reconcile a timed-out agent write without repeating the effect | 152–154, 158, 288 |
+| [`$loopeng-export-limit`](../skills/loopeng-export-limit/SKILL.md) | Verify cumulative data limits across an agent run | 155–158, 295 |
+
+### 13 · Resource limits (4)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-spend-reserve`](../skills/loopeng-spend-reserve/SKILL.md) | Protect an agent budget while reserving enough to report partial work | 34–35, 161–175, 284–285, 296 |
+| [`$loopeng-cache-safety`](../skills/loopeng-cache-safety/SKILL.md) | Check exact and semantic agent caches for dangerous false hits | 165–174, 287, 296 |
+| [`$loopeng-frontier`](../skills/loopeng-frontier/SKILL.md) | Select a cost, latency and quality tradeoff for an agent | 14–17, 162–175 |
+| [`$loopeng-shared-prompts`](../skills/loopeng-shared-prompts/SKILL.md) | Change shared agent prompt components without breaking consumers | 167–168, 296–297 |
+
+### 14 · Coding agents (4)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-repair-loop`](../skills/loopeng-repair-loop/SKILL.md) | Test a coding agent’s write, test and repair cycle | 177–181, 184–189, 254, 313–314 |
+| [`$loopeng-edit-strategy`](../skills/loopeng-edit-strategy/SKILL.md) | Choose a safe edit strategy for automated refactoring | 181–189 |
+| [`$loopeng-repository-context`](../skills/loopeng-repository-context/SKILL.md) | Select relevant code context for a large-repository agent | 182–188, 313–314 |
+| [`$loopeng-coding-mode`](../skills/loopeng-coding-mode/SKILL.md) | Match coding-agent autonomy to the developer’s actual interaction | 190–193 |
+
+### 15 · Research agents (6)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-research-plan`](../skills/loopeng-research-plan/SKILL.md) | Plan a multi-source research loop with a clear stopping rule | 194–199, 201–206, 313 |
+| [`$loopeng-source-conflict`](../skills/loopeng-source-conflict/SKILL.md) | Resolve conflicting figures in an agent research report | 195–201 |
+| [`$loopeng-citation-check`](../skills/loopeng-citation-check/SKILL.md) | Verify each material claim against its cited evidence | 195–206, 294 |
+| [`$loopeng-research-digest`](../skills/loopeng-research-digest/SKILL.md) | Design a recurring digest that reports only meaningful changes | 206–208 |
+| [`$loopeng-research-depth`](../skills/loopeng-research-depth/SKILL.md) | Balance research depth and breadth under a fixed budget | 194–201, 206–208 |
+| [`$loopeng-research-synthesis`](../skills/loopeng-research-synthesis/SKILL.md) | Check that a research synthesis preserves both support and dissent | 194–205 |
+
+### 16 · Business operations (8)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-process-mining`](../skills/loopeng-process-mining/SKILL.md) | Find business processes worth automating from event logs | 209–210, 218–222 |
+| [`$loopeng-automation-roi`](../skills/loopeng-automation-roi/SKILL.md) | Estimate whether a business process agent saves real work | 210–214, 219–222 |
+| [`$loopeng-document-intake`](../skills/loopeng-document-intake/SKILL.md) | Test document classification, extraction and routing against source evidence | 210–213, 327–329 |
+| [`$loopeng-policy-review`](../skills/loopeng-policy-review/SKILL.md) | Review documents against a versioned set of supplied business rules | 214–217 |
+| [`$loopeng-cross-system`](../skills/loopeng-cross-system/SKILL.md) | Verify an agent workflow that updates multiple systems | 209–212, 216–220 |
+| [`$loopeng-exception-queue`](../skills/loopeng-exception-queue/SKILL.md) | Route unresolved automation exceptions without losing work | 211–218 |
+| [`$loopeng-inbox-triage`](../skills/loopeng-inbox-triage/SKILL.md) | Test an email triage agent without sending or losing mail | 10–12, 96, 221–222 |
+| [`$loopeng-integration-test`](../skills/loopeng-integration-test/SKILL.md) | Separate agent logic tests from connector compatibility and live quality | 217–222, 316 |
+
+### 17 · Creative work (4)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-creative-loop`](../skills/loopeng-creative-loop/SKILL.md) | Test a draft and critique workflow for measurable creative improvement | 223–227, 229–234, 292 |
+| [`$loopeng-voice-match`](../skills/loopeng-voice-match/SKILL.md) | Turn vague creative direction into a testable voice profile | 226–230, 233–234 |
+| [`$loopeng-variant-test`](../skills/loopeng-variant-test/SKILL.md) | Design content variants that test a meaningful creative hypothesis | 224–226, 230–234 |
+| [`$loopeng-content-pipeline`](../skills/loopeng-content-pipeline/SKILL.md) | Test handoffs from a research brief through editorial review | 223–234, 321–323 |
+
+### 18 · Product acceptance and economics (10)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-agent-mvp`](../skills/loopeng-agent-mvp/SKILL.md) | Define a testable first release for an agent product | 236–240, 243–246 |
+| [`$loopeng-user-recovery`](../skills/loopeng-user-recovery/SKILL.md) | Check that users can recover from an agent failure without repeating work | 239–243, 298–299 |
+| [`$loopeng-feedback-routing`](../skills/loopeng-feedback-routing/SKILL.md) | Turn user feedback into a testable improvement backlog | 242–244, 299 |
+| [`$loopeng-pricing-test`](../skills/loopeng-pricing-test/SKILL.md) | Stress-test pricing choices for an agent with variable run costs | 236–239, 244–246 |
+| [`$loopeng-onboarding`](../skills/loopeng-onboarding/SKILL.md) | Test whether first-time users understand an agent’s limits | 238–242, 245–246 |
+| [`$loopeng-unit-economics`](../skills/loopeng-unit-economics/SKILL.md) | Estimate agent contribution margin and acquisition payback | 237–239, 244–245 |
+| [`$loopeng-competitive-trial`](../skills/loopeng-competitive-trial/SKILL.md) | Compare competing agent products on the same user job | 238–246 |
+| [`$loopeng-launch-incident`](../skills/loopeng-launch-incident/SKILL.md) | Rehearse incident response after an agent product’s success rate drops | 135–141, 239–245, 316–317, 326–327 |
+| [`$loopeng-scale-product`](../skills/loopeng-scale-product/SKILL.md) | Decide how to expand an agent pilot beyond its first users | 238–246, 268 |
+| [`$loopeng-usage-ledger`](../skills/loopeng-usage-ledger/SKILL.md) | Reconcile agent entitlement, usage metering and billing evidence | 236–238, 244–245, 266–267 |
+
+### 19 · Career and interviews (5)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-career-gap`](../skills/loopeng-career-gap/SKILL.md) | Assess loop engineering skills against a target role | 247–249, 253–256 |
+| [`$loopeng-design-interview`](../skills/loopeng-design-interview/SKILL.md) | Rehearse an agent system design interview with operational constraints | 249–255, 313–318 |
+| [`$loopeng-offer-compare`](../skills/loopeng-offer-compare/SKILL.md) | Prepare a comparison and negotiation brief for an agent engineering role | 249–251 |
+| [`$loopeng-role-brief`](../skills/loopeng-role-brief/SKILL.md) | Translate a loop engineering need into an evidence-based role brief | 247–255, 271 |
+| [`$loopeng-mock-interview`](../skills/loopeng-mock-interview/SKILL.md) | Run a structured loop engineering interview rehearsal | 249–255, 313–318 |
+
+### 20 · Practice and demonstration (4)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-practice-plan`](../skills/loopeng-practice-plan/SKILL.md) | Build a time-boxed loop engineering practice plan | 257–272 |
+| [`$loopeng-portfolio-defense`](../skills/loopeng-portfolio-defense/SKILL.md) | Prepare a defensible agent portfolio demonstration | 247–255, 265–272, 316–317 |
+| [`$loopeng-service-check`](../skills/loopeng-service-check/SKILL.md) | Check whether a locally successful agent can operate as a service | 124–132, 266–268 |
+| [`$loopeng-portfolio-repo`](../skills/loopeng-portfolio-repo/SKILL.md) | Audit an agent portfolio repository for reproducible evidence | 255, 262–264, 268–271 |
+
+### A · Framework selection and application (6)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-framework`](../skills/loopeng-framework/SKILL.md) | Choose LOOP, AGENT, CHAIN, REFINE or SCALE for a specific job | 273–276 |
+| [`$loopeng-quality-cycle`](../skills/loopeng-quality-cycle/SKILL.md) | Apply LOOP to a quality-sensitive deliverable | 21–27, 273–274 |
+| [`$loopeng-action-cycle`](../skills/loopeng-action-cycle/SKILL.md) | Apply AGENT to a task with consequential external effects | 209–212, 273–274 |
+| [`$loopeng-hypothesis-chain`](../skills/loopeng-hypothesis-chain/SKILL.md) | Use CHAIN to test a multi-part investigation | 46–48, 274 |
+| [`$loopeng-refine`](../skills/loopeng-refine/SKILL.md) | Run REFINE for artifact revision or evaluation-suite improvement | 110–111, 274–275 |
+| [`$loopeng-scale`](../skills/loopeng-scale/SKILL.md) | Use SCALE to test production capacity for an agent system | 129–132, 170–175, 275–276 |
+
+### B · Additional design patterns (17)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-adaptive-limits`](../skills/loopeng-adaptive-limits/SKILL.md) | Calibrate adaptive agent step limits from observed completion data | 10–12, 34–40, 284–286 |
+| [`$loopeng-nested-budget`](../skills/loopeng-nested-budget/SKILL.md) | Allocate scarce time and tokens across nested agent tasks | 41–46, 168–172, 284–285, 296 |
+| [`$loopeng-parallel-join`](../skills/loopeng-parallel-join/SKILL.md) | Check that parallel agent operations can safely rejoin | 45–48, 285, 297 |
+| [`$loopeng-memory-ranking`](../skills/loopeng-memory-ranking/SKILL.md) | Test memory recall and eviction under a tight context budget | 81–87, 290–291 |
+| [`$loopeng-shared-board`](../skills/loopeng-shared-board/SKILL.md) | Test asynchronous agent work on a shared blackboard | 69–76, 291–293 |
+| [`$loopeng-specialist-bids`](../skills/loopeng-specialist-bids/SKILL.md) | Compare specialist assignment by capability, bids and escalation | 74–75, 292–293 |
+| [`$loopeng-role-swap`](../skills/loopeng-role-swap/SKILL.md) | Test whether team quality survives swapping writer and reviewer | 73–76, 292–293 |
+| [`$loopeng-final-check`](../skills/loopeng-final-check/SKILL.md) | Challenge an agent’s proposed finish before reporting success | 34–40, 285, 294 |
+| [`$loopeng-bias-pairs`](../skills/loopeng-bias-pairs/SKILL.md) | Check for unjustified differences in agent outcomes on matched cases | 294–295 |
+| [`$loopeng-trace-redaction`](../skills/loopeng-trace-redaction/SKILL.md) | Test agent log redaction without losing auditability | 86, 124–129, 155–158, 295 |
+| [`$loopeng-stop-switch`](../skills/loopeng-stop-switch/SKILL.md) | Exercise rate-of-change guards and an emergency agent stop | 152–158, 295 |
+| [`$loopeng-canary`](../skills/loopeng-canary/SKILL.md) | Plan an agent canary with measurable rollback criteria | 107–109, 239–244, 295 |
+| [`$loopeng-compute-timing`](../skills/loopeng-compute-timing/SKILL.md) | Choose lazy loading, prefetch or deferred computation for agent work | 275–276, 296–297 |
+| [`$loopeng-pool-warmup`](../skills/loopeng-pool-warmup/SKILL.md) | Measure resource pooling and cold-start mitigation for agent workers | 275–276, 297 |
+| [`$loopeng-progress-view`](../skills/loopeng-progress-view/SKILL.md) | Verify progress updates and evidence disclosure in a long agent run | 240–242, 296, 298 |
+| [`$loopeng-undo`](../skills/loopeng-undo/SKILL.md) | Test undo and honest recovery for agent changes | 240–242, 291, 298 |
+| [`$loopeng-preference-update`](../skills/loopeng-preference-update/SKILL.md) | Verify how an agent learns and corrects user preferences | 80–86, 290, 298 |
+
+### C · Runtime migration (1)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-runtime-migration`](../skills/loopeng-runtime-migration/SKILL.md) | Plan a migration from an agent framework to a custom runner | 16–20, 300–304 |
+
+### G · Specialized agent acceptance (4)
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-support-agent`](../skills/loopeng-support-agent/SKILL.md) | Test a support agent’s evidence and human handoff | 6–12, 94–95, 313, 319–320 |
+| [`$loopeng-analysis-agent`](../skills/loopeng-analysis-agent/SKILL.md) | Evaluate a read-only data analysis agent from question to chart | 35–36, 320–321 |
+| [`$loopeng-review-agent`](../skills/loopeng-review-agent/SKILL.md) | Qualify a code review agent on a controlled diff | 9–10, 323–324 |
+| [`$loopeng-calendar-agent`](../skills/loopeng-calendar-agent/SKILL.md) | Test a scheduling agent against conflicts and stale availability | 324–326 |
