@@ -259,3 +259,109 @@ Choose one command by the work at hand. Each link opens its complete procedure. 
 |---|---|---|
 | [`$istqb-tool-selection`](../skills/istqb-tool-selection/SKILL.md) | Choose testing tools for an identified workflow bottleneck | 6.1.1 |
 | [`$istqb-automation-value`](../skills/istqb-automation-value/SKILL.md) | Decide whether an acceptance check merits automation | 6.2.1 |
+
+## Modern Software Testing Techniques
+
+Use `$mst-domain-scope` to check a decision rule or `$mst-choose-model` for a workflow. See [worked examples](modern-examples.md) and [coverage notes](sources.md#modern-software-testing-techniques).
+
+### Test strategy and fault detection
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$mst-defect-prevention`](../skills/mst-defect-prevention/SKILL.md) | Turn recurring defects into preventive controls at the stage that introduced them | 16–23 |
+| [`$mst-classify-fault`](../skills/mst-classify-fault/SKILL.md) | Distinguish a wrong branch from a wrong calculation using the specification | 24–27 |
+| [`$mst-tailor-policy`](../skills/mst-tailor-policy/SKILL.md) | Turn an organization-wide test policy into practical project rules | 28–30, 49–51 |
+| [`$mst-cost-of-testing`](../skills/mst-cost-of-testing/SKILL.md) | Choose test depth by comparing prevention effort and expected defect costs | 29–34 |
+| [`$mst-design-contract`](../skills/mst-design-contract/SKILL.md) | Specify the test design for a single condition before generating cases | 30–38 |
+| [`$mst-coverage-gap`](../skills/mst-coverage-gap/SKILL.md) | Reconcile intended test selection with runtime coverage | 35–37 |
+| [`$mst-isolate-interaction`](../skills/mst-isolate-interaction/SKILL.md) | Localize a failure in a combined test without assuming that only one input is wrong | 36–38, 139–141 |
+| [`$mst-test-oracle`](../skills/mst-test-oracle/SKILL.md) | Design an independent expected result when a test outcome is hard to calculate | 38–41 |
+| [`$mst-fixture-recipe`](../skills/mst-fixture-recipe/SKILL.md) | Make a difficult test setup reproducible across reruns | 38–41 |
+| [`$mst-mutation-audit`](../skills/mst-mutation-audit/SKILL.md) | Evaluate a test suite by seeding one realistic fault at a time in a disposable copy | 41–45 |
+| [`$mst-requirement-granularity`](../skills/mst-requirement-granularity/SKILL.md) | Choose requirement detail that permits precise tests without unnecessary churn | 45–48 |
+| [`$mst-refresh-regression`](../skills/mst-refresh-regression/SKILL.md) | Decide which old tests to keep when code or requirements change | 49–56 |
+| [`$mst-defect-clusters`](../skills/mst-defect-clusters/SKILL.md) | Check whether prior failures justify concentrating the next test cycle | 51–54 |
+
+### Model-based testing
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$mst-choose-model`](../skills/mst-choose-model/SKILL.md) | Select stateless, stateful or mixed modeling for each part of a journey | 57–58, 102–107, 129–132 |
+| [`$mst-interaction-faults`](../skills/mst-interaction-faults/SKILL.md) | Find higher-order faults caused by combinations or action order | 58–62 |
+| [`$mst-one-phase-model`](../skills/mst-one-phase-model/SKILL.md) | Generate runnable tests from a stable machine-readable behavioral model | 62–69 |
+| [`$mst-adapt-model`](../skills/mst-adapt-model/SKILL.md) | Bind semi-abstract model commands to a runner without embedding selectors in the model | 66–69 |
+| [`$mst-path-oracle`](../skills/mst-path-oracle/SKILL.md) | Attach expected results to generated paths when the same step has multiple valid responses | 66–72 |
+| [`$mst-two-phase-model`](../skills/mst-two-phase-model/SKILL.md) | Separate early model-based test design from later automation | 69–73 |
+| [`$mst-stateless-model`](../skills/mst-stateless-model/SKILL.md) | Build a compact action graph when prior history rarely changes the response | 73–82 |
+| [`$mst-switch-coverage`](../skills/mst-switch-coverage/SKILL.md) | Choose sequence length for adjacent-transition coverage without path explosion | 76–82 |
+| [`$mst-use-case-extensions`](../skills/mst-use-case-extensions/SKILL.md) | Generate tests from a use case and its numbered exceptions | 82–86 |
+| [`$mst-guarded-machine`](../skills/mst-guarded-machine/SKILL.md) | Choose explicit FSM states or an extended state machine with guard variables | 86–91 |
+| [`$mst-select-states`](../skills/mst-select-states/SKILL.md) | Reduce raw program states to meaningful test states without losing behavior | 91–94 |
+| [`$mst-model-change`](../skills/mst-model-change/SKILL.md) | Maintain state models and decide which generated tests need revalidation | 94–102 |
+| [`$mst-model-completeness`](../skills/mst-model-completeness/SKILL.md) | Discover missing business rules through removal and re-entry sequences | 95–103, 114–118 |
+| [`$mst-action-state`](../skills/mst-action-state/SKILL.md) | Build an action-state model that mixes simple actions with history-sensitive checkpoints | 104–114 |
+| [`$mst-fork-join`](../skills/mst-fork-join/SKILL.md) | Represent alternative model paths and safe joins without inventing sequences | 108–112 |
+| [`$mst-all-transition-plus`](../skills/mst-all-transition-plus/SKILL.md) | Apply all-transition+ coverage by exercising self-loops before leaving each state | 112–114 |
+| [`$mst-compose-models`](../skills/mst-compose-models/SKILL.md) | Reuse a shared starting state or labeled submodel across journeys | 112–113 |
+| [`$mst-arrival-probe`](../skills/mst-arrival-probe/SKILL.md) | Expose a hidden state with a follow-up action after a transition | 114–123 |
+| [`$mst-model-crosscheck`](../skills/mst-model-crosscheck/SKILL.md) | Cross-check a textual action-state model against a statechart | 122–125 |
+| [`$mst-history-replay`](../skills/mst-history-replay/SKILL.md) | Test undo, redo and editing across states that appear identical | 126–129 |
+| [`$mst-benchmark-models`](../skills/mst-benchmark-models/SKILL.md) | Compare alternative test models on the same fault and effort baseline | 129–132, 248–256 |
+
+### Partitions and combinations
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$mst-domain-scope`](../skills/mst-domain-scope/SKILL.md) | Assess whether optimized domain testing (ODT), also called general predicate testing, fits a rule | 133–134, 145–148, 169–170 |
+| [`$mst-cause-effect`](../skills/mst-cause-effect/SKILL.md) | Translate constrained input conditions into a cause-effect graph | 134–138 |
+| [`$mst-category-partition`](../skills/mst-category-partition/SKILL.md) | Decompose a function into input categories before expanding combinations | 134–138 |
+| [`$mst-border-partitions`](../skills/mst-border-partitions/SKILL.md) | Select representative cases directly from borders when full partitioning is ambiguous | 137–141 |
+| [`$mst-t-wise`](../skills/mst-t-wise/SKILL.md) | Build constrained pairwise or higher-strength interaction coverage | 141–143 |
+| [`$mst-base-choice`](../skills/mst-base-choice/SKILL.md) | Vary one input at a time around a realistic operational baseline | 142–144 |
+| [`$mst-diff-pair`](../skills/mst-diff-pair/SKILL.md) | Design a limited interaction suite using diff-pair diversity | 143–144 |
+| [`$mst-balanced-array`](../skills/mst-balanced-array/SKILL.md) | Check whether a proposed orthogonal test array balances factor combinations | 143–144 |
+| [`$mst-adaptive-combinations`](../skills/mst-adaptive-combinations/SKILL.md) | Use prior test results to select the next combinations under a budget | 143–144 |
+
+### Boundary and predicate tests
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$mst-four-point`](../skills/mst-four-point/SKILL.md) | Probe an ordered threshold using four-point boundary tests | 145–154 |
+| [`$mst-predicate-mutants`](../skills/mst-predicate-mutants/SKILL.md) | Audit predicate cases with an operator and threshold mutation matrix | 149–154, 157–165 |
+| [`$mst-equality-probes`](../skills/mst-equality-probes/SKILL.md) | Test equality, inequality and Boolean decisions where ordinary four-point selection does not apply | 152–154 |
+| [`$mst-tiered-ranges`](../skills/mst-tiered-ranges/SKILL.md) | Cover adjacent intervals without testing every tier independently | 154–155 |
+| [`$mst-two-clause`](../skills/mst-two-clause/SKILL.md) | Create six discriminating cases for two independent ordered comparisons | 156–164 |
+| [`$mst-compound-predicate`](../skills/mst-compound-predicate/SKILL.md) | Reduce a mixed conjunction while keeping each atomic condition independently testable | 165–167 |
+| [`$mst-range-box`](../skills/mst-range-box/SKILL.md) | Probe multidimensional intervals without enumerating every corner | 167–168 |
+
+### Optimized domain testing
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$mst-odt-boundaries`](../skills/mst-odt-boundaries/SKILL.md) | Generate optimized domain tests starting from several overlapping boundaries | 169–177 |
+| [`$mst-merge-cases`](../skills/mst-merge-cases/SKILL.md) | Reduce symbolic test cases without losing selection obligations | 170–177, 187–189 |
+| [`$mst-odt-rules`](../skills/mst-odt-rules/SKILL.md) | Generate optimized domain tests from a decision table or policy | 177–187 |
+| [`$mst-partition-union`](../skills/mst-partition-union/SKILL.md) | Protect against alternate valid decompositions of the same rule set | 189–198 |
+| [`$mst-independent-design`](../skills/mst-independent-design/SKILL.md) | Challenge correlated errors between the tester's model and the developer's rule | 198–199, 235–236 |
+| [`$mst-odt-test-first`](../skills/mst-odt-test-first/SKILL.md) | Use domain examples to drive implementation of a rule-heavy function | 199–205 |
+| [`$mst-model-depth`](../skills/mst-model-depth/SKILL.md) | Choose black-box, gray-box or white-box domain suites for each CI stage | 205–216 |
+| [`$mst-challenge-grid`](../skills/mst-challenge-grid/SKILL.md) | Look for blind spots in a large Cartesian product of nearby boundary values | 216–219 |
+| [`$mst-state-domains`](../skills/mst-state-domains/SKILL.md) | Combine action-state paths and optimized domain testing | 219–220 |
+
+### Reproduction and collaboration
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$mst-stable-identity`](../skills/mst-stable-identity/SKILL.md) | Specify stable test identifiers for repeated controls and mutable lists | 221–225 |
+| [`$mst-reduce-path`](../skills/mst-reduce-path/SKILL.md) | Shorten a long failing action sequence while preserving the original failure | 225–228 |
+| [`$mst-delta-debug`](../skills/mst-delta-debug/SKILL.md) | Minimize a failure-inducing input with delta debugging | 228–230, 246–247 |
+| [`$mst-flaky-window`](../skills/mst-flaky-window/SKILL.md) | Isolate a timing-dependent failure by contrasting successful and failing runs | 230–232 |
+| [`$mst-team-skills`](../skills/mst-team-skills/SKILL.md) | Identify missing testing or development capabilities for a specific delivery team | 232–241 |
+| [`$mst-joint-review`](../skills/mst-joint-review/SKILL.md) | Run a developer and tester handoff before and after a risky change | 236–240 |
+| [`$mst-testing-economics`](../skills/mst-testing-economics/SKILL.md) | Estimate the value of improving defect detection using a project's own history | 242–245 |
+
+### Tool input
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$mst-odt-input`](../skills/mst-odt-input/SKILL.md) | Prepare and validate a local input file for the book's ODT tool format | 257–259 |

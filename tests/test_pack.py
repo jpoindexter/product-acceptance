@@ -117,7 +117,38 @@ class PackTest(unittest.TestCase):
         for name in names | {"product-acceptance"}:
             entry = self.home / "skills" / name / "SKILL.md"
             self.assertIn(f"\nname: {name}\n", entry.read_text())
-        self.assertEqual(len(names), 141)
+        self.assertEqual(len(names), 208)
+        routes = (ROOT / "references/routing.md").read_text()
+        routed = set(re.findall(r"`(mst-[a-z0-9-]+)`", routes))
+        self.assertTrue({"mst-action-state", "mst-four-point", "mst-odt-rules"} <= routed)
+        self.assertFalse(routed - names)
+        for name in names:
+            if name.startswith("mst-"):
+                skill = (ROOT / "skills" / name / "SKILL.md").read_text()
+                pages = re.search(r"PDF pages ([0-9–, ]+)\.", skill).group(1)
+                for span in pages.split(", "):
+                    first, last = map(int, span.split("–"))
+                    self.assertTrue(16 <= first <= last <= 259, name)
+
+    def test_modern_examples_expose_wrong_decisions(self):
+        examples = (ROOT / "references/modern-examples.md").read_text()
+        rows = [[cell.strip() for cell in line.strip("|").split("|")]
+                for line in examples.splitlines() if line.startswith("| ")]
+        queue = {int(row[1]): row[3] for row in rows if re.fullmatch(r"Q[0-9]+", row[0])}
+        self.assertEqual(len(queue), 4)
+        for pages, result in queue.items():
+            self.assertEqual(result, "Long" if pages > 12 else "Standard")
+        for wrong in (lambda p: p >= 12, lambda p: p >= 14, lambda p: p == 13, lambda p: p != 12):
+            self.assertTrue(any(wrong(p) != (p > 12) for p in queue))
+
+        warning = {(int(row[0]), int(row[1])): row[2] for row in rows if row[0].isdigit()}
+        self.assertEqual(len(warning), 6)
+        for (pages, slots), result in warning.items():
+            self.assertEqual(result, "Yes" if pages > 12 and slots <= 3 else "No")
+        for wrong in (lambda p, s: p >= 12 and s <= 3,
+                      lambda p, s: p > 12 and s < 3,
+                      lambda p, s: p > 12 or s <= 3):
+            self.assertTrue(any(wrong(p, s) != (v == "Yes") for (p, s), v in warning.items()))
 
     def test_shared_companion_has_one_source(self):
         name = "factory-verify"

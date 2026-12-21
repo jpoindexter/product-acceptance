@@ -33,3 +33,24 @@ The seven bundled SKILL.md files in `.companions` are snapshots of existing work
 ## Verification limits
 
 Catalog discovery and source coverage are structural checks. They do not measure performance on every task. Use a disposable project and test the actual behavior before relying on any result.
+
+## Modern Software Testing Techniques
+
+István Forgács and Attila Kovács, [Modern Software Testing Techniques](https://doi.org/10.1007/978-1-4842-9893-0), Apress, 2024. The [67 procedures](catalog.md#modern-software-testing-techniques) cite one-based PDF pages in the supplied 277-page edition. The book also calls optimized domain testing (ODT) general predicate testing. Here the prefix `mst-` distinguishes this collection from existing ISTQB and BDD commands.
+
+All pages were screened from the embedded text, with targeted reading of procedures and examples. Unlimited OCR supplemented PDF pages 65, 71, 99, 110, 113, 121, 147, 158, 164, 170, 178, 202, 234, 258 and 259. Some diagrams yielded only captions. Text, adjacent explanations and example paths were used to check their meaning. Source documents, OCR and copied listings are excluded.
+
+| Pass | Focus | New procedures |
+|---|---|---:|
+| 1 | Main chapter methods, decisions, artifacts and examples | 50 |
+| 2 | Section gaps, index terms and appendices including alternative models, sampling and cost | 11 |
+| 3 | Procedures embedded in explanations including fixtures, path-dependent results and mutation contrasts | 6 |
+| 4 | Cross-check of contents, index, body candidates, examples and existing procedures | 0 |
+
+The final pass found no additional distinct task with its own decision or deliverable. This is a practical stopping rule. Automated screening can miss nuances. Repeated examples, tool shortcuts, isolated definitions and reading-time suggestions do not warrant commands. The comparison appendices inform `mst-benchmark-models`. The algorithm listing informs the reduction exercise in `mst-delta-debug`. The tool format is documented in `mst-odt-input` for offline preparation.
+
+### Overlap and limits
+
+Keep using the existing ISTQB workflows for test planning, traceability, ordinary partitions, Each Choice, basic state coverage, defect reports and test completion. Use the BDD workflows for discovery, Gherkin and binding executable examples. New procedures focus on choosing models, exercising interactions, identifying missing witnesses and reducing failures. They are original practical adaptations. The book's reported detection rates are specific to its examples.
+
+Boundary procedures assume a known precision, valid domain and reachable inputs. Verify the wording and the comparison independently, especially at equality. For example, the verbal and symbolic limits on PDF page 170 disagree about equality. Do not silently adopt either version as product policy. High coverage under a chosen fault model cannot establish correctness, safety certification or release authorization.

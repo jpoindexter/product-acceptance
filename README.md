@@ -4,7 +4,7 @@ A Codex toolkit for turning a product brief, design, or existing application int
 
 Use it for native and web apps, services, internal tools, and AI-operated products.
 
-Start with `$product-acceptance`. The [command catalog](references/catalog.md) contains 81 BDD workflows, 53 ISTQB-informed testing workflows and seven companion skills. With the main runner that makes 142 commands. See the [routing guide](references/routing.md) and [extraction notes](references/sources.md).
+Start with `$product-acceptance`. The [command catalog](references/catalog.md) contains 81 BDD workflows, 53 ISTQB-informed testing workflows, 67 [Modern Software Testing Techniques workflows](references/catalog.md#modern-software-testing-techniques) and seven companion skills. With the main runner that makes 209 commands. See the [routing guide](references/routing.md) and [extraction notes](references/sources.md).
 
 ## Install for Codex
 
@@ -39,6 +39,17 @@ $bdd-release-evidence Compare our promised journeys with evidence for build 42.
 ```
 
 For a complete review, ask `$product-acceptance` to select the relevant procedures. A request to write criteria authorizes no live testing, external writes or release.
+
+### Modern testing examples
+
+```text
+$product-acceptance Model our offline edits and identify missed retry paths.
+$mst-all-transition-plus Check the loops that can happen before a draft is submitted.
+$mst-four-point Test a threshold of 12 with integer quantities and a strict greater-than rule.
+$mst-delta-debug Reduce an input that reliably breaks our local importer.
+```
+
+See the [worked examples](references/modern-examples.md) for what the checks should distinguish. Existing installations can run `python3 scripts/install.py` from the updated checkout.
 
 ## Coverage
 

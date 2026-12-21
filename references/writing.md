@@ -14,12 +14,14 @@ Given an actor and starting state, perform a specific action. Observe the extern
 | actor | A person or system role with explicit rights. |
 | source | Included requirement IDs separated by spaces. Legacy packs use free-text references. Mark a proposal in the source register. |
 | slice | first or release. The first slice should deliver a useful outcome by itself. |
-| path | success, alternative, failure, recovery or boundary. |
+| path | success, alternative, failure, recovery or boundary. Every journey needs a success and at least one other path. Include a success in the first slice. Pair each failure with a recovery in that journey. |
 | given / action / expected | Starting conditions, reproducible action and observable pass condition. Name what must stay unchanged when it matters. |
 | proof | Required demonstration, e.g. after-restart readback and comparison with the original. |
 | state | open, blocked, failed or passed. Design examples start open. |
 | candidate / reviewer / actual / evidence | Fill after a real check. Specify build or revision, evaluator, observation and retrievable receipt. Include failed attempts. |
 | follow_up | For a failure or block, record who owns the next step and what resolves it. |
+
+If an accepted boundary example also completes the primary journey, label its path `success` and record the boundary value and precision in `given`. Use `boundary` for additional edge probes. Path is the role of the case. Its state stays `open` until evidence exists. If no end-to-end success is known, leave the gap visible.
 
 **Weak** — Saving works well.
 
