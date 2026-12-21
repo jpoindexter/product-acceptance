@@ -1,8 +1,10 @@
 # Product Acceptance
 
-A reusable agent skill for turning a product brief, design, or existing application into a project-specific acceptance tracker. Define what a product must do, how it should handle failure and recovery, and what evidence a reviewer needs before release.
+A Codex toolkit for turning a product brief, design, or existing application into a project-specific acceptance tracker. Define what a product must do, how it should handle failure and recovery, and what evidence a reviewer needs before release.
 
 Use it for native and web apps, services, internal tools, and AI-operated products.
+
+Start with `$product-acceptance`. The [command catalog](references/catalog.md) contains 81 BDD workflows, 53 ISTQB-informed testing workflows and seven companion skills. With the main runner that makes 142 commands. See the [routing guide](references/routing.md) and [extraction notes](references/sources.md).
 
 ## Install for Codex
 
@@ -11,10 +13,10 @@ Clone this repository to a location you want to keep, then link it into your Cod
 ```bash
 git clone https://github.com/jpoindexter/product-acceptance.git
 cd product-acceptance
-skill_root="${CODEX_HOME:-$HOME/.codex}/skills"
-mkdir -p "$skill_root"
-ln -s "$(pwd -P)" "$skill_root/product-acceptance"
+python3 scripts/install.py
 ```
+
+The installer links this checkout into `$CODEX_HOME/skills` (default `~/.codex/skills`). It reuses identical existing companions and stops before creating links on conflicting installations. Rerun after pulling updates to discover new commands. Keep this checkout in place.
 
 Open a new Codex turn and invoke `$product-acceptance`. The skill also supports agents that can read a local `SKILL.md` and run Python 3.9 or later.
 
@@ -27,6 +29,16 @@ brief, existing screens and implementation. Prioritize the first useful journey.
 $product-acceptance Audit our existing acceptance tracker against the actual
 product. Preserve its IDs and show missing journeys and recovery paths.
 ```
+
+### Try one technique
+
+```text
+$bdd-example-map Find unresolved rules when two people edit a draft offline.
+$istqb-states Check how saving, conflict resolution, retry and discard interact.
+$bdd-release-evidence Compare our promised journeys with evidence for build 42.
+```
+
+For a complete review, ask `$product-acceptance` to select the relevant procedures. A request to write criteria authorizes no live testing, external writes or release.
 
 ## Coverage
 
@@ -73,12 +85,13 @@ python3 scripts/accept.py render /path/to/project/acceptance
 python3 scripts/accept.py check /path/to/project/acceptance
 ```
 
-Create the acceptance directory once, then update the brief and CSVs. Render the Markdown report whenever the source files change. The checker reports unresolved coverage decisions, invalid or incomplete check rows, missing paths, and stale Markdown.
+Create the acceptance directory once. Record each source obligation in requirements.csv before drafting checks. Follow the [worked example](references/writing.md#trace-requirements-before-writing-checks) to populate the CSVs. Legacy trackers without a register still work with free-text sources and report the limitation. Render the Markdown report whenever the source files change. The checker reports unlinked included requirements, unknown references, unresolved coverage decisions, invalid or incomplete check rows, missing paths, and stale Markdown.
 
 | File in the generated pack | Purpose |
 |---|---|
 | `brief.md` | Product scope, people, decisions, sources and evidence setup |
 | `coverage.csv` | Scope decisions for each relevant area |
+| `requirements.csv` | Stable requirement IDs, source revisions, scope and rationale |
 | `checks.csv` | Editable acceptance criteria and evidence tracker |
 | `acceptance-criteria.md` | Generated, readable acceptance report |
 
@@ -94,3 +107,7 @@ Generated test data and evidence belong in the product's own workspace.
 - [references/coverage.md](references/coverage.md) — coverage guide
 - [references/writing.md](references/writing.md) — check writing and revision rules
 - [scripts/accept.py](scripts/accept.py) — create, render and validate acceptance packs
+
+## Verification
+
+Run `python3 -m unittest discover -s tests` from the checkout. Tests use disposable directories. The checker cannot detect a promise absent from the source register, validate the meaning of a link, authenticate evidence or approve a release.

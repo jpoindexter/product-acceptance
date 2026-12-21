@@ -27,3 +27,8 @@ Record date, change, affected IDs, reason, owner and follow-up. Preserve superse
 ## Outcome review
 
 Track usage and verified customer outcomes separately from tests. Record actual observation, uncertainty and the next decision. Owner sign-off is pending until explicitly recorded.
+
+## Traceability
+
+<!-- product-acceptance:requirements-v1 -->
+Inventory each obligation in requirements.csv independently of the test cases. Reconcile this register against the original sources before sign-off. Reference requirement IDs in the source field of checks.csv.

@@ -12,7 +12,7 @@ Given an actor and starting state, perform a specific action. Observe the extern
 | area | Exact ID from an included coverage row. Add new rows for product-specific needs. |
 | journey | A named user goal. Use the same name across its paths. |
 | actor | A person or system role with explicit rights. |
-| source | Brief requirement, design state, contract or other traceable reference. Mark a proposal as such. |
+| source | Included requirement IDs separated by spaces. Legacy packs use free-text references. Mark a proposal in the source register. |
 | slice | first or release. The first slice should deliver a useful outcome by itself. |
 | path | success, alternative, failure, recovery or boundary. |
 | given / action / expected | Starting conditions, reproducible action and observable pass condition. Name what must stay unchanged when it matters. |
@@ -30,3 +30,20 @@ Use thresholds supported by a requirement. If latency, accuracy or accessibility
 ## Re-entry after a change
 
 Keep the editable CSVs and brief in the project. Reopen them, compare new source revisions, list impacted IDs and preserve prior evidence before resetting changed checks. Review the first slice for newly missing dependencies. Validate with the checker and review the actual user journeys manually. The checker cannot confirm a citation, authenticate evidence, compare a build or authorize shipment.
+
+## Trace requirements before writing checks
+
+New packs include requirements.csv. Inventory the source first, independently of any existing checks. Use stable IDs starting with an uppercase letter followed by uppercase letters, digits, underscores or hyphens. Record one behavior, its document and revision, a decision (include, later, exclude or undecided) and a reason for anything outside current scope. An undecided item remains a gap. Track owners and revisit dates in the brief.
+
+For example, suppose a weather app must retain a saved city when a new lookup fails.
+
+```csv
+id,requirement,source,decision,reason
+R1,Display the selected city,Brief v2 section 1,include,
+R2,Preserve the previous city after lookup failure,Brief v2 section 2,include,
+R3,Allow a retry after failure,Brief v2 section 2,include,
+```
+
+Use space-separated included IDs such as `R1 R3` in the check's source field when both obligations are exercised. Put the document references in requirements.csv. For this example, check a successful selection, force a lookup failure and compare the prior city, then retry and read back the new city. If no check cites R3 the checker reports a gap. A misleading citation can still pass structural validation. Compare each expected result to its actual source.
+
+Legacy packs retain free-text sources. To opt in, preserve a copy, add the register from assets, translate sources to IDs without losing the original citations and append the Traceability section from the brief template. Re-render and compare before adopting it. Keep custom product trackers in their existing format.
