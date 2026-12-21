@@ -11,6 +11,8 @@ description: "Apply all-transition+ coverage by exercising self-loops before lea
 
 Use only authorized fixtures and actions. Link cases to the governing rule and keep proposed results separate from observed evidence.
 
+Use the [transition calculator](../../references/calculators.md#transitions) to locate missing exit witnesses. Inspect arrival assertions separately.
+
 ## Source
 
 Original procedure informed by István Forgács and Attila Kovács, *Modern Software Testing Techniques* (Apress, 2024), PDF pages 112–114.

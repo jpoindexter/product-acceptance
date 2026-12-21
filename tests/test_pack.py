@@ -117,7 +117,7 @@ class PackTest(unittest.TestCase):
         for name in names | {"product-acceptance"}:
             entry = self.home / "skills" / name / "SKILL.md"
             self.assertIn(f"\nname: {name}\n", entry.read_text())
-        self.assertEqual(len(names), 428)
+        self.assertEqual(len(names), 573)
         routes = (ROOT / "references/routing.md").read_text()
         routed = set(re.findall(r"`(mst-[a-z0-9-]+)`", routes))
         self.assertTrue({"mst-action-state", "mst-four-point", "mst-odt-rules"} <= routed)
@@ -134,7 +134,7 @@ class PackTest(unittest.TestCase):
         catalog = (ROOT / "references/catalog.md").read_text()
         routes = (ROOT / "references/routing.md").read_text()
         members = {p.parent.name: p for p in (ROOT / "skills").glob("evals-*/SKILL.md")}
-        self.assertEqual(len(members), 100)
+        self.assertEqual(len(members), 129)
         self.assertFalse(set(re.findall(r"`(evals-[a-z0-9-]+)`", routes)) - members.keys())
         chapters = set()
         for name, skill in members.items():
@@ -198,7 +198,7 @@ class PackTest(unittest.TestCase):
         catalog = (refs / "catalog.md").read_text()
         routes = (refs / "routing.md").read_text()
         members = {p.parent.name: p for p in (ROOT / "skills").glob("loopeng-*/SKILL.md")}
-        self.assertEqual(len(members), 120)
+        self.assertEqual(len(members), 178)
         self.assertFalse(set(re.findall(r"`(loopeng-[a-z0-9-]+)`", routes)) - members.keys())
         chapters = set()
         for name, path in members.items():
@@ -215,6 +215,7 @@ class PackTest(unittest.TestCase):
         self.assertTrue({f"chapter {n}" for n in range(1, 21)} <= chapters)
         index = (refs / "loop-patterns.md").read_text()
         ids = []
+        destinations = set()
         for line in index.splitlines():
             if not re.match(r"^\| \d+ ", line):
                 continue
@@ -224,7 +225,9 @@ class PackTest(unittest.TestCase):
             name, target = re.fullmatch(r"\[`\$([a-z0-9-]+)`\]\(([^)]+)\)", link).groups()
             self.assertTrue((refs / target).samefile(ROOT / "skills" / name / "SKILL.md"))
             self.assertTrue(question)
+            destinations.add(name)
         self.assertEqual(ids, list(range(1, 101)))
+        self.assertEqual(len(destinations), 100)
 
     def test_loop_examples(self):
         examples = (ROOT / "references/loop-examples.md").read_text()

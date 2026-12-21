@@ -36,7 +36,7 @@ Catalog discovery and source coverage are structural checks. They do not measure
 
 ## Modern Software Testing Techniques
 
-István Forgács and Attila Kovács, [Modern Software Testing Techniques](https://doi.org/10.1007/978-1-4842-9893-0), Apress, 2024. The [67 procedures](catalog.md#modern-software-testing-techniques) cite one-based PDF pages in the supplied 277-page edition. The book also calls optimized domain testing (ODT) general predicate testing. Here the prefix `mst-` distinguishes this collection from existing ISTQB and BDD commands.
+István Forgács and Attila Kovács, [Modern Software Testing Techniques](https://doi.org/10.1007/978-1-4842-9893-0), Apress, 2024. The [94 procedures](catalog.md#modern-software-testing-techniques) cite one-based PDF pages in the supplied 277-page edition. The book also calls optimized domain testing (ODT) general predicate testing. Here the prefix `mst-` distinguishes this collection from existing ISTQB and BDD commands.
 
 All pages were screened from the embedded text, with targeted reading of procedures and examples. Unlimited OCR supplemented PDF pages 65, 71, 99, 110, 113, 121, 147, 158, 164, 170, 178, 202, 234, 258 and 259. Some diagrams yielded only captions. Text, adjacent explanations and example paths were used to check their meaning. Source documents, OCR and copied listings are excluded.
 
@@ -57,7 +57,7 @@ Boundary procedures assume a known precision, valid domain and reachable inputs.
 
 ## Evals for AI Engineers
 
-Shreya Shankar and Hamel Husain, *Evals for AI Engineers: Systematically Measuring and Improving AI Applications*, O’Reilly, first edition, October 2026. The supplied 247-page file includes 12 chapters, bibliography, index and colophon. The [catalog](catalog.md#evals-for-ai-engineers) groups 100 original procedures by chapter and lists one-based PDF pages. These are practical adaptations, including conservative handling of missing observations and unstable estimates.
+Shreya Shankar and Hamel Husain, *Evals for AI Engineers: Systematically Measuring and Improving AI Applications*, O’Reilly, first edition, October 2026. The supplied 247-page file includes 12 chapters, bibliography, index and colophon. The [catalog](catalog.md#evals-for-ai-engineers) includes 129 original procedures and lists one-based PDF pages. These are practical adaptations, including conservative handling of missing observations and unstable estimates.
 
 The full text layer was screened programmatically with targeted reading of procedures, examples and limitations. Unlimited OCR ran locally on all 32 pages with embedded images, including the cover. PDF pages 1, 3, 10, 22, 26, 52, 54, 74, 96, 104, 109, 110, 118, 130, 132, 138, 140, 147, 149, 156, 166, 175, 182, 189, 191, 192, 193, 195, 196, 212, 214 and 216 were processed. Some diagrams produced only captions. Figures on pages 54, 74, 130, 156, 191, 195 and 216 were also inspected visually.
 
@@ -75,7 +75,7 @@ Keep `aops-evaluate` for the agent’s actual task outcome, `istqb-baseline` for
 
 ## Loop Engineering Playbook
 
-Valenx Press, *The 0→1 Loop Engineering Playbook*, 2026 edition. The supplied 335-page PDF contains 20 chapters and seven appendices. The [120 procedures](catalog.md#loop-engineering-playbook) are original acceptance-oriented adaptations. References use one-based PDF pages including the cover. The [100-pattern index](loop-patterns.md) maps numbered entries to runnable skill instructions, with related entries sharing one decision procedure.
+Valenx Press, *The 0→1 Loop Engineering Playbook*, 2026 edition. The supplied 335-page PDF contains 20 chapters and seven appendices. The [178 procedures](catalog.md#loop-engineering-playbook) are original acceptance-oriented adaptations. References use one-based PDF pages including the cover. The [100-pattern index](loop-patterns.md) maps numbered entries to runnable skill instructions, with a distinct destination per pattern.
 
 The full PDF was screened programmatically using its text layer, page by page, with targeted reading of methods, worked decisions, code structure, exercises, tables and appendices. Unlimited OCR ran locally on rendered pages 1, 3, 7, 30, 42, 51, 70, 79, 89, 101, 125, 144, 162, 178, 195, 210, 224, 237, 248, 258, 273, 278, 289, 300, 313, 319 and 335. These include both pages with embedded images and selected text, table and code pages. The book’s snippets were treated as source material and were not executed.
 
@@ -90,6 +90,23 @@ The full PDF was screened programmatically using its text layer, page by page, w
 
 No further distinct workflow surfaced on the final pass. Coverage checks can miss nuance. Source page spans indicate where a procedure is informed by the playbook, not that every sentence in an adaptation occurs there. The table on pages 278–283 is repeated in detail on pages 284–299. Appendices D and E supply terminology and resources. Appendix F’s numbered prompts in this file run from Q1 to Q15 despite its larger advertised count. They inform the interview and engineering procedures. The [routing guide](routing.md#framework-and-template-index) covers all five frameworks and eight template use cases.
 
-Pattern IDs map to 55 distinct destinations. Eight entries reuse Evals skills for grading, safety, consistency, confidence, model choice, batching and token limits. The pack’s `aops-evaluate` covers outcome verification. External Agent Operations, loop readiness and replay skills are optional. The new family focuses on designing and testing concrete agent controls. Existing suite instructions and authority remain in force.
+The initial pass mapped pattern IDs to 55 distinct destinations. Eight entries reused Evals skills for grading, safety, consistency, confidence, model choice, batching and token limits. The pack’s `aops-evaluate` covers outcome verification. External Agent Operations, loop readiness and replay skills are optional. The new family focuses on designing and testing concrete agent controls. Existing suite instructions and authority remain in force.
 
 Numbers in the book about providers, salaries, costs, thresholds and performance are illustrative. No vendor capability, savings or release readiness is inferred from them. An approval timeout cannot grant permission. The examples use fictional data and no source PDF, extracted text or book implementations are distributed.
+
+## Deeper extraction
+
+The earlier pass tables describe the initial release. The second review looked inside grouped procedures for independently callable decisions, calculations, error diagnoses and counterexamples. Existing commands remain available.
+
+| Source | PDF pages screened | Supplemental Unlimited OCR pages | First candidates | Merged into existing | Further additions | Uncited pages | Last pass | New | Family total |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| BDD | 490 | 205, 250, 307, 349, 417, 446 | 30 | 2 | 2 | 1 | 0 | 31 | 112 |
+| Modern testing | 277 | 65, 71, 100, 121, 150, 185, 225, 258 | 26 | 1 | 2 | 0 | 0 | 27 | 94 |
+| Evals | 247 | 74, 80, 109, 137, 156, 203 | 28 | 1 | 2 | 0 | 0 | 29 | 129 |
+| Loop engineering | 335 | 112, 144, 191, 281, 289, 296 | 53 | 0 | 5 | 0 | 0 | 58 | 178 |
+
+Full-page embedded text, document outlines, headings and candidate examples were screened programmatically. Targeted reading and OCR supplemented this search. On Modern Testing page 65 the OCR returned the caption alone, so the flowchart was checked visually. Similar vocabulary helped locate overlaps but did not determine whether to create a command. Release lineage and driver ownership remain in `bdd-feature-catalog` and `bdd-webdriver-session`. The basic strict threshold stays in `mst-four-point`. Existing single-token normalization stays in `evals-class-confidence`.
+
+The follow-up review surfaced deferred actor notes and asynchronous completion, comparison signatures and competing domain models, section-aware retrieval and excluded probability mass, plus coding, research, deployment and creative evaluation controls. The uncited-page review added automation triage on BDD pages 235–237. The 100 appendix patterns now have 100 different destinations. Eight earlier cross-family routes have loop-specific checks. The [calculator guide](calculators.md) documents operational conventions and limits for the new examples.
+
+A repeat search through the updated catalog, outlines, figure and listing cues, exercises and case studies yielded no additional independently actionable method under this criterion. Repeated demonstrations, named platforms and illustrative numbers stay with the underlying workflow. This is a stopping rule for the supplied editions. It cannot establish exhaustive interpretation, perfect OCR or behavioral validation of every command.

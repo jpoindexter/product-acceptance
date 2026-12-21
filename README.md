@@ -4,7 +4,18 @@ A Codex toolkit for turning a product brief, design, or existing application int
 
 Use it for native and web apps, services, internal tools, and AI-operated products.
 
-Start with `$product-acceptance`. The [command catalog](references/catalog.md) contains 81 BDD workflows, 53 ISTQB-informed testing workflows, 67 [Modern Software Testing Techniques workflows](references/catalog.md#modern-software-testing-techniques), 100 [Evals for AI Engineers workflows](references/catalog.md#evals-for-ai-engineers), 120 [Loop Engineering workflows](references/catalog.md#loop-engineering-playbook) and seven companion skills. With the main runner that makes 429 commands. See the [routing guide](references/routing.md) and [extraction notes](references/sources.md).
+Start with `$product-acceptance`. The [command catalog](references/catalog.md) contains 112 BDD workflows, 53 ISTQB-informed testing workflows, 94 [Modern Software Testing Techniques workflows](references/catalog.md#modern-software-testing-techniques), 129 [Evals for AI Engineers workflows](references/catalog.md#evals-for-ai-engineers), 178 [Loop Engineering workflows](references/catalog.md#loop-engineering-playbook) and seven companion skills. With the main runner that makes 574 commands. See the [routing guide](references/routing.md) and [extraction notes](references/sources.md).
+
+## Focused acceptance checks
+
+The [deeper extraction](references/sources.md#deeper-extraction) adds 145 commands with worked checks. All [100 numbered agent patterns](references/loop-patterns.md) have distinct destinations. The [offline calculators](references/calculators.md) include runnable JSON examples.
+
+| When you need to… | Try |
+|---|---|
+| Separate specified rules from features ready to release | [`$bdd-readiness-matrix`](skills/bdd-readiness-matrix/SKILL.md) |
+| Catch an exit tested without its preceding edits | [`$mst-loop-order`](skills/mst-loop-order/SKILL.md) and [transition witnesses](references/calculators.md#transitions) |
+| Measure reviewer agreement on incomplete panels | [`$evals-nominal-alpha`](skills/evals-nominal-alpha/SKILL.md) |
+| Find a retry after a loop has exhausted its cap | [`$loopeng-step-cap`](skills/loopeng-step-cap/SKILL.md) |
 
 ## Install for Codex
 

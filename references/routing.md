@@ -19,6 +19,18 @@ Use the [catalog](catalog.md) to open the matching procedure. Prefer an installe
 
 For a complete audit, follow the applicable rows in order. Resolve each named command through the catalog, including specialized procedures for automation, reports and planning. Use one writer for the tracker. If a handoff lacks evidence, keep the corresponding check open or blocked.
 
+## Focused procedures
+
+| Signal | Select a command | Check |
+|---|---|---|
+| [BDD](catalog.md#bdd-focused-procedures) | `bdd-table-scope` for transactions versus independent rows, `bdd-step-completion` for a late failure, `bdd-readiness-matrix` for coverage versus readiness | Candidate, rule IDs and pending cases |
+| [Model and domain testing](catalog.md#domain-and-model-testing-focused-procedures) | `mst-loop-order` for self-loop permutations, `mst-mixed-corner` for open and closed bounds, `mst-operator-signature` for a suspect comparison | Feasible witness and competing defect |
+| [Agreement](catalog.md#ai-evaluation-focused-procedures) | `evals-cohen-kappa` for two nominal raters, `evals-weighted-kappa` for ordered pairs, `evals-fleiss-kappa` for equal panels, `evals-nominal-alpha` for partial nominal panels | Exclusions, class balance and undefined results |
+| Retrieval | `evals-precision-at-k`, `evals-recall-at-k`, `evals-mrr` or `evals-ndcg` | Cutoff, missing judgments and duplicates |
+| [Agent control](catalog.md#agent-loop-focused-procedures) | Use the [numbered pattern](loop-patterns.md) when given. Select `loopeng-step-cap` for dispatch count, `loopeng-wall-timeout` for elapsed time or `loopeng-goal-exit` for early completion | Ordered events, outstanding work and recovery |
+
+Use [local calculations](calculators.md) when the required observations are available. An empty failure list cannot establish that the log is complete.
+
 ## Modern Software Testing Techniques
 
 Use the [MST catalog](catalog.md#modern-software-testing-techniques) for exact commands. Pick the procedure for the unresolved decision. Continue using the same acceptance register. The [examples](modern-examples.md) show how to turn cases into observations.

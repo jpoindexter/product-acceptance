@@ -12,7 +12,7 @@ Choose one command by the work at hand. Each link opens its complete procedure. 
 - [`$product-review`](../.companions/product-review/SKILL.md) — Run a structured review of a product bet, initiative, roadmap, launch, or evidence packet and return a decision with gaps and next actions. Use when the user asks for critique, a product review, a go/no-go decision, an executive review, or an audit across value, usability, feasibility, viability, evidence, and operations.
 - [`$usm-measure-outcomes-after-release`](../.companions/usm-measure-outcomes-after-release/SKILL.md) — Evaluate actual usage and outcomes after a release, then use what you learn to revise later story-map slices.
 
-## BDD · 81 workflows
+## BDD · 112 workflows
 
 ### 1 · Adoption
 
@@ -174,6 +174,42 @@ Choose one command by the work at hand. Each link opens its complete procedure. 
 | [`$bdd-release-filter`](../skills/bdd-release-filter/SKILL.md) | Verify that a release-specific report contains the intended scenarios | 16.5.2, 16.5.3 |
 | [`$bdd-technical-docs`](../skills/bdd-technical-docs/SKILL.md) | Generate developer-facing documentation from low-level specifications | 16.5.4, 16.5.5 |
 | [`$bdd-legacy-docs`](../skills/bdd-legacy-docs/SKILL.md) | Document legacy behavior without turning accidental bugs into requirements | 16.6 |
+
+### BDD focused procedures
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$bdd-value-bridge`](../skills/bdd-value-bridge/SKILL.md) | Translate a feature goal into a measurable business effect | 114–117 |
+| [`$bdd-epic-landscape`](../skills/bdd-epic-landscape/SKILL.md) | Build an epic landscape from several discovery canvases | 133–139 |
+| [`$bdd-workshop-exit`](../skills/bdd-workshop-exit/SKILL.md) | Decide whether an example mapping session has enough evidence to end | 178–181 |
+| [`$bdd-alternate-flow`](../skills/bdd-alternate-flow/SKILL.md) | Recover the join point of an alternate journey | 182–186 |
+| [`$bdd-feature-preamble`](../skills/bdd-feature-preamble/SKILL.md) | Write a feature introduction that exposes hidden obligations | 196–202 |
+| [`$bdd-table-scope`](../skills/bdd-table-scope/SKILL.md) | Choose between one data table and independent outline cases | 202–206 |
+| [`$bdd-tag-selection`](../skills/bdd-tag-selection/SKILL.md) | Audit the scenarios selected by a Cucumber tag expression | 210–214 |
+| [`$bdd-background-scope`](../skills/bdd-background-scope/SKILL.md) | Scope shared Gherkin setup to the rules that need it | 213–215 |
+| [`$bdd-rule-examples`](../skills/bdd-rule-examples/SKILL.md) | Use a Gherkin Rule to separate conflicting examples | 214–220 |
+| [`$bdd-automation-triage`](../skills/bdd-automation-triage/SKILL.md) | Decide which acceptance scenarios merit automation | 235–237 |
+| [`$bdd-runner-discovery`](../skills/bdd-runner-discovery/SKILL.md) | Diagnose why a Java or TypeScript runner finds zero scenarios | 241–247 |
+| [`$bdd-expression-variants`](../skills/bdd-expression-variants/SKILL.md) | Accept controlled wording variants in Cucumber Expressions | 248–253 |
+| [`$bdd-regex-captures`](../skills/bdd-regex-captures/SKILL.md) | Audit regular expression step captures | 253–256 |
+| [`$bdd-table-transformer`](../skills/bdd-table-transformer/SKILL.md) | Map a Cucumber data table into domain objects | 256–260 |
+| [`$bdd-hook-order`](../skills/bdd-hook-order/SKILL.md) | Verify paired setup and teardown under partial failure | 262–266 |
+| [`$bdd-container-lifecycle`](../skills/bdd-container-lifecycle/SKILL.md) | Rehearse disposable database startup in acceptance tests | 267–270 |
+| [`$bdd-persona-fixture`](../skills/bdd-persona-fixture/SKILL.md) | Resolve named persona data into isolated scenario fixtures | 274–276 |
+| [`$bdd-rendering-oracle`](../skills/bdd-rendering-oracle/SKILL.md) | Separate screen formatting errors from incorrect business values | 289–291 |
+| [`$bdd-testability-contract`](../skills/bdd-testability-contract/SKILL.md) | Define stable observation points for a dynamic interface | 316–318 |
+| [`$bdd-component-object`](../skills/bdd-component-object/SKILL.md) | Extract a repeatable component from a page object | 324–331 |
+| [`$bdd-action-query`](../skills/bdd-action-query/SKILL.md) | Split a stateful UI helper into actions and read-only queries | 338–340 |
+| [`$bdd-wait-interaction`](../skills/bdd-wait-interaction/SKILL.md) | Represent synchronization as a reusable Screenplay interaction | 353–357 |
+| [`$bdd-cast-resolution`](../skills/bdd-cast-resolution/SKILL.md) | Resolve actor names and pronouns on a Screenplay stage | 365–368 |
+| [`$bdd-creation-receipt`](../skills/bdd-creation-receipt/SKILL.md) | Capture server-assigned resource identity from a creation response | 380–386 |
+| [`$bdd-fixture-cleanup`](../skills/bdd-fixture-cleanup/SKILL.md) | Verify API fixture teardown without concealing the scenario result | 388–392 |
+| [`$bdd-consequence-map`](../skills/bdd-consequence-map/SKILL.md) | Find observable consequences in an undocumented legacy workflow | 400–405 |
+| [`$bdd-actor-notes`](../skills/bdd-actor-notes/SKILL.md) | Verify deferred actor data across Screenplay tasks | 412–418 |
+| [`$bdd-step-completion`](../skills/bdd-step-completion/SKILL.md) | Prove asynchronous step completion before reporting success | 415–420 |
+| [`$bdd-task-reuse`](../skills/bdd-task-reuse/SKILL.md) | Extract a reusable subtask across journeys | 430–435 |
+| [`$bdd-companion-object`](../skills/bdd-companion-object/SKILL.md) | Choose between lean and companion page objects | 444–447 |
+| [`$bdd-readiness-matrix`](../skills/bdd-readiness-matrix/SKILL.md) | Reconcile feature readiness with requirement coverage | 458–463 |
 
 ## ISTQB · 53 workflows
 
@@ -366,6 +402,38 @@ Use `$mst-domain-scope` to check a decision rule or `$mst-choose-model` for a wo
 |---|---|---|
 | [`$mst-odt-input`](../skills/mst-odt-input/SKILL.md) | Prepare and validate a local input file for the book's ODT tool format | 257–259 |
 
+### Domain and model testing focused procedures
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$mst-selection-stop`](../skills/mst-selection-stop/SKILL.md) | Define a test design stopping rule before execution | 27–35 |
+| [`$mst-closure-inventory`](../skills/mst-closure-inventory/SKILL.md) | Reconcile unexecuted tests at closure | 40–42 |
+| [`$mst-mutant-equivalence`](../skills/mst-mutant-equivalence/SKILL.md) | Separate equivalent changes from inadequate tests | 42–45 |
+| [`$mst-fault-masking`](../skills/mst-fault-masking/SKILL.md) | Expose cancelling defects in combined calculations | 58–62 |
+| [`$mst-abstraction-gap`](../skills/mst-abstraction-gap/SKILL.md) | Audit abstract paths for missing concrete test data | 63–73 |
+| [`$mst-stateless-history`](../skills/mst-stateless-history/SKILL.md) | Find hidden dependencies in a supposedly stateless rule | 73–82 |
+| [`$mst-path-traceability`](../skills/mst-path-traceability/SKILL.md) | Link a requirement to a transition sequence | 86–91 |
+| [`$mst-state-split`](../skills/mst-state-split/SKILL.md) | Split a model state using a distinguishing continuation | 91–98 |
+| [`$mst-initial-state`](../skills/mst-initial-state/SKILL.md) | Reuse a model state with an executable setup prefix | 104–112 |
+| [`$mst-loop-order`](../skills/mst-loop-order/SKILL.md) | Test whether self-loop ordering changes exit behavior | 112–114 |
+| [`$mst-response-completion`](../skills/mst-response-completion/SKILL.md) | Complete missing oracles in a two-phase model | 114–122 |
+| [`$mst-paired-reversal`](../skills/mst-paired-reversal/SKILL.md) | Test reversal of a compound edit | 126–129 |
+| [`$mst-operator-signature`](../skills/mst-operator-signature/SKILL.md) | Diagnose a mistaken comparison from a truth signature | 146–154 |
+| [`$mst-closed-corner`](../skills/mst-closed-corner/SKILL.md) | Construct a six-case closed boundary intersection | 156–160 |
+| [`$mst-mixed-corner`](../skills/mst-mixed-corner/SKILL.md) | Test one open and one closed endpoint together | 160–161 |
+| [`$mst-open-corner`](../skills/mst-open-corner/SKILL.md) | Test the intersection of two strict inequalities | 161–163 |
+| [`$mst-or-complement`](../skills/mst-or-complement/SKILL.md) | Design independent witnesses for disjunctive predicates | 162–166 |
+| [`$mst-boundary-vs-rule`](../skills/mst-boundary-vs-rule/SKILL.md) | Choose between boundary-first and rule-first domain optimization | 169–179 |
+| [`$mst-dependent-domain`](../skills/mst-dependent-domain/SKILL.md) | Resolve infeasible domain witnesses under input constraints | 177–191 |
+| [`$mst-policy-precedence`](../skills/mst-policy-precedence/SKILL.md) | Distinguish cumulative awards from exclusive policy tiers | 183–198 |
+| [`$mst-double-fault`](../skills/mst-double-fault/SKILL.md) | Test the test designer’s boundary assumption | 198–199 |
+| [`$mst-black-box-domain`](../skills/mst-black-box-domain/SKILL.md) | Build a domain suite using only external behavior | 205–210 |
+| [`$mst-gray-box-domain`](../skills/mst-gray-box-domain/SKILL.md) | Reduce domain tests using known validation stages | 210–216 |
+| [`$mst-white-box-domain`](../skills/mst-white-box-domain/SKILL.md) | Bind a branch-derived suite to a code revision | 216–219 |
+| [`$mst-failure-signature`](../skills/mst-failure-signature/SKILL.md) | Preserve the correct failure when reducing an input | 226–232 |
+| [`$mst-suite-differential`](../skills/mst-suite-differential/SKILL.md) | Compare generated suites by observable obligations | 248–257 |
+| [`$mst-interval-encoding`](../skills/mst-interval-encoding/SKILL.md) | Validate an ODT interval translation by round trip | 257–259 |
+
 ## Evals for AI Engineers
 
 Start with `$evals-diagnose-gap` to investigate an issue or `$evals-improvement-loop` to plan a quality cycle. See the [selector](routing.md#evals-for-ai-engineers), [worked cases](evals-examples.md) and [coverage notes](sources.md#evals-for-ai-engineers).
@@ -529,6 +597,40 @@ Start with `$evals-diagnose-gap` to investigate an issue or `$evals-improvement-
 | [`$evals-class-confidence`](../skills/evals-class-confidence/SKILL.md) | Estimate confidence from token log probabilities for a classifier | 215–217 |
 | [`$evals-verbal-confidence`](../skills/evals-verbal-confidence/SKILL.md) | Evaluate self-reported confidence for open-ended responses | 216–219 |
 | [`$evals-example-selection`](../skills/evals-example-selection/SKILL.md) | Compare fixed and dynamically retrieved prompt demonstrations | 114–116, 205–207 |
+
+### AI evaluation focused procedures
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$evals-absolute-vs-pair`](../skills/evals-absolute-vs-pair/SKILL.md) | Check whether a preferred answer actually clears the product bar | 47–49 |
+| [`$evals-dimension-grid`](../skills/evals-dimension-grid/SKILL.md) | Generate a trace collection from constrained dimension tuples | 55–60 |
+| [`$evals-multi-label-count`](../skills/evals-multi-label-count/SKILL.md) | Reconcile overlapping failure rates without double counting | 64–68 |
+| [`$evals-cohen-kappa`](../skills/evals-cohen-kappa/SKILL.md) | Calculate two-rater nominal agreement with Cohen’s kappa | 74–79 |
+| [`$evals-rubric-split`](../skills/evals-rubric-split/SKILL.md) | Find the hidden criteria behind low reviewer agreement | 76–79 |
+| [`$evals-fleiss-kappa`](../skills/evals-fleiss-kappa/SKILL.md) | Calculate Fleiss’ kappa for equal-size review panels | 79–80 |
+| [`$evals-weighted-kappa`](../skills/evals-weighted-kappa/SKILL.md) | Compute quadratic weighted kappa on an ordered scale | 79–80 |
+| [`$evals-nominal-alpha`](../skills/evals-nominal-alpha/SKILL.md) | Compute nominal Krippendorff’s alpha with incomplete panels | 80–81 |
+| [`$evals-rubric-transfer`](../skills/evals-rubric-transfer/SKILL.md) | Test whether an alignment decision transfers to unseen cases | 84–88 |
+| [`$evals-synthetic-collusion`](../skills/evals-synthetic-collusion/SKILL.md) | Detect shared errors between synthetic reviewers | 87–88 |
+| [`$evals-judge-plateau`](../skills/evals-judge-plateau/SKILL.md) | Diagnose a judge that stops improving | 100–103 |
+| [`$evals-confusion-audit`](../skills/evals-confusion-audit/SKILL.md) | Audit a judge’s error direction and denominators | 103–106 |
+| [`$evals-correction-stability`](../skills/evals-correction-stability/SKILL.md) | Check whether a judge-corrected pass estimate is identifiable | 103–111 |
+| [`$evals-pass-at-k`](../skills/evals-pass-at-k/SKILL.md) | Measure observed Pass@k for ordered candidate sets | 112–113 |
+| [`$evals-first-divergence`](../skills/evals-first-divergence/SKILL.md) | Pinpoint the initiating failure in a multi-turn trace | 119–123 |
+| [`$evals-query-filter`](../skills/evals-query-filter/SKILL.md) | Reject synthetic retrieval questions that leak their source | 131–135 |
+| [`$evals-precision-at-k`](../skills/evals-precision-at-k/SKILL.md) | Compute Precision@k under short rankings and duplicates | 135–136 |
+| [`$evals-recall-at-k`](../skills/evals-recall-at-k/SKILL.md) | Measure Recall@k against the full known relevant pool | 135–136 |
+| [`$evals-mrr`](../skills/evals-mrr/SKILL.md) | Measure first useful retrieval with mean reciprocal rank | 136–137 |
+| [`$evals-ndcg`](../skills/evals-ndcg/SKILL.md) | Measure graded retrieval order with NDCG@k | 137–139 |
+| [`$evals-overlap-cost`](../skills/evals-overlap-cost/SKILL.md) | Measure redundant context from overlapping retrieval chunks | 139–142 |
+| [`$evals-structural-chunks`](../skills/evals-structural-chunks/SKILL.md) | Compare section-aware chunking with fixed windows | 139–142 |
+| [`$evals-transition-drift`](../skills/evals-transition-drift/SKILL.md) | Distinguish a worsening tool transition from changing traffic | 153–157 |
+| [`$evals-shadow-scoring`](../skills/evals-shadow-scoring/SKILL.md) | Validate an evaluator on production-like traces before gating | 167–172 |
+| [`$evals-uncertainty-sample`](../skills/evals-uncertainty-sample/SKILL.md) | Select informative review cases without biasing prevalence | 183–185 |
+| [`$evals-review-throughput`](../skills/evals-review-throughput/SKILL.md) | Test whether a custom annotation interface improves review | 187–196 |
+| [`$evals-cluster-control`](../skills/evals-cluster-control/SKILL.md) | Validate a trace cluster against a matched background | 198–203 |
+| [`$evals-prefix-invalidation`](../skills/evals-prefix-invalidation/SKILL.md) | Audit prompt cache invalidation from changing prefixes | 210–212 |
+| [`$evals-confidence-mass`](../skills/evals-confidence-mass/SKILL.md) | Audit how much probability mass a normalized label hides | 215–219 |
 
 ## Loop Engineering Playbook
 
@@ -773,3 +875,66 @@ Choose by [task](routing.md#loop-engineering-playbook) or use the [numbered patt
 | [`$loopeng-analysis-agent`](../skills/loopeng-analysis-agent/SKILL.md) | Evaluate a read-only data analysis agent from question to chart | 35–36, 320–321 |
 | [`$loopeng-review-agent`](../skills/loopeng-review-agent/SKILL.md) | Qualify a code review agent on a controlled diff | 9–10, 323–324 |
 | [`$loopeng-calendar-agent`](../skills/loopeng-calendar-agent/SKILL.md) | Test a scheduling agent against conflicts and stale availability | 324–326 |
+
+### Agent loop focused procedures
+
+| Command | When to use | PDF pages |
+|---|---|---|
+| [`$loopeng-test-result-parser`](../skills/loopeng-test-result-parser/SKILL.md) | Validate coding-agent grades against actual test collection | 111–112 |
+| [`$loopeng-fact-coverage`](../skills/loopeng-fact-coverage/SKILL.md) | Distinguish omitted facts from contradicted facts in a research summary | 112–114 |
+| [`$loopeng-completion-freshness`](../skills/loopeng-completion-freshness/SKILL.md) | Check an inline coding suggestion against the current editor state | 190–192 |
+| [`$loopeng-deployment-handoff`](../skills/loopeng-deployment-handoff/SKILL.md) | Evaluate an autonomous deployment proposal phase by phase | 191–192 |
+| [`$loopeng-proxy-gaming`](../skills/loopeng-proxy-gaming/SKILL.md) | Check whether creative refinement exploits its scorer | 225–226 |
+| [`$loopeng-goal-exit`](../skills/loopeng-goal-exit/SKILL.md) | Stop a loop immediately after verified success | 284 |
+| [`$loopeng-priority-cutoff`](../skills/loopeng-priority-cutoff/SKILL.md) | Preserve urgent work when a loop runs out of budget | 284 |
+| [`$loopeng-retry-delay`](../skills/loopeng-retry-delay/SKILL.md) | Check error backoff against a deadline | 284 |
+| [`$loopeng-step-cap`](../skills/loopeng-step-cap/SKILL.md) | Test a hard iteration ceiling across retries | 284 |
+| [`$loopeng-calibration-probe`](../skills/loopeng-calibration-probe/SKILL.md) | Test whether a warmup probe improves allocation | 285 |
+| [`$loopeng-conditional-strategy`](../skills/loopeng-conditional-strategy/SKILL.md) | Select a loop strategy from task conditions | 285 |
+| [`$loopeng-wall-timeout`](../skills/loopeng-wall-timeout/SKILL.md) | Enforce a wall-clock deadline on hung tools | 285 |
+| [`$loopeng-tool-throttle`](../skills/loopeng-tool-throttle/SKILL.md) | Verify tool call rate limits under contention | 287 |
+| [`$loopeng-confirmation-binding`](../skills/loopeng-confirmation-binding/SKILL.md) | Bind a confirmation to one operation | 288 |
+| [`$loopeng-schema-upgrade`](../skills/loopeng-schema-upgrade/SKILL.md) | Test compatibility across tool revisions | 288 |
+| [`$loopeng-tool-docs`](../skills/loopeng-tool-docs/SKILL.md) | Bind tool instructions to selected operations | 288 |
+| [`$loopeng-compression-replay`](../skills/loopeng-compression-replay/SKILL.md) | Measure decision loss after history compression | 290 |
+| [`$loopeng-scratch-isolation`](../skills/loopeng-scratch-isolation/SKILL.md) | Check scratch memory isolation and expiry | 290 |
+| [`$loopeng-sliding-window`](../skills/loopeng-sliding-window/SKILL.md) | Test a moving conversation window at eviction | 290 |
+| [`$loopeng-context-allocation`](../skills/loopeng-context-allocation/SKILL.md) | Audit token allocation by context source | 291 |
+| [`$loopeng-fact-expiry`](../skills/loopeng-fact-expiry/SKILL.md) | Invalidate stale cached facts | 291 |
+| [`$loopeng-memory-eviction`](../skills/loopeng-memory-eviction/SKILL.md) | Test memory eviction under pressure | 291 |
+| [`$loopeng-revision-replay`](../skills/loopeng-revision-replay/SKILL.md) | Reconstruct state at a historical revision | 291 |
+| [`$loopeng-state-invariants`](../skills/loopeng-state-invariants/SKILL.md) | Reject inconsistent state transitions atomically | 291 |
+| [`$loopeng-state-rollback`](../skills/loopeng-state-rollback/SKILL.md) | Reconcile effects after restoring state | 291 |
+| [`$loopeng-board-claim`](../skills/loopeng-board-claim/SKILL.md) | Resolve simultaneous claims on shared work | 292 |
+| [`$loopeng-delegation-depth`](../skills/loopeng-delegation-depth/SKILL.md) | Bound recursive delegation | 292 |
+| [`$loopeng-ensemble-vote`](../skills/loopeng-ensemble-vote/SKILL.md) | Evaluate correlated errors in ensemble decisions | 292 |
+| [`$loopeng-specialist-route`](../skills/loopeng-specialist-route/SKILL.md) | Evaluate expert routing with ambiguous requests | 292 |
+| [`$loopeng-stage-contract`](../skills/loopeng-stage-contract/SKILL.md) | Verify sequential worker handoffs | 292 |
+| [`$loopeng-consensus-gate`](../skills/loopeng-consensus-gate/SKILL.md) | Enforce a required agreement rule | 293 |
+| [`$loopeng-escalation-chain`](../skills/loopeng-escalation-chain/SKILL.md) | Test escalation through successive owners | 293 |
+| [`$loopeng-message-order`](../skills/loopeng-message-order/SKILL.md) | Test delayed and duplicate worker messages | 293 |
+| [`$loopeng-worker-drain`](../skills/loopeng-worker-drain/SKILL.md) | Drain and retire an agent without losing work | 293 |
+| [`$loopeng-confidence-routing`](../skills/loopeng-confidence-routing/SKILL.md) | Test confidence-based handoff decisions | 294 |
+| [`$loopeng-consistency-ledger`](../skills/loopeng-consistency-ledger/SKILL.md) | Reconcile agent claims across loop iterations | 294 |
+| [`$loopeng-counterexample-review`](../skills/loopeng-counterexample-review/SKILL.md) | Validate objections from a critical reviewer | 294 |
+| [`$loopeng-output-contract`](../skills/loopeng-output-contract/SKILL.md) | Gate structured loop output before consumption | 294 |
+| [`$loopeng-self-critique`](../skills/loopeng-self-critique/SKILL.md) | Check whether self-review catches omissions | 294 |
+| [`$loopeng-stream-guard`](../skills/loopeng-stream-guard/SKILL.md) | Test guardrails before a stream becomes visible | 294 |
+| [`$loopeng-change-velocity`](../skills/loopeng-change-velocity/SKILL.md) | Limit cumulative changes across a rolling window | 295 |
+| [`$loopeng-dry-run-parity`](../skills/loopeng-dry-run-parity/SKILL.md) | Verify a side-effect-free full rehearsal | 295 |
+| [`$loopeng-batch-reconcile`](../skills/loopeng-batch-reconcile/SKILL.md) | Reconcile partial results in a batch loop | 296 |
+| [`$loopeng-model-tier`](../skills/loopeng-model-tier/SKILL.md) | Choose a model tier for each loop phase | 296 |
+| [`$loopeng-phase-budget`](../skills/loopeng-phase-budget/SKILL.md) | Reserve tokens for each phase of a run | 296 |
+| [`$loopeng-prompt-pruning`](../skills/loopeng-prompt-pruning/SKILL.md) | Test prompt compression by removing one section at a time | 296 |
+| [`$loopeng-semantic-cache`](../skills/loopeng-semantic-cache/SKILL.md) | Test approximate reuse near a semantic boundary | 296 |
+| [`$loopeng-stream-interrupt`](../skills/loopeng-stream-interrupt/SKILL.md) | Recover a partially streamed answer | 296 |
+| [`$loopeng-cold-start`](../skills/loopeng-cold-start/SKILL.md) | Evaluate prewarming against cold starts | 297 |
+| [`$loopeng-deferred-result`](../skills/loopeng-deferred-result/SKILL.md) | Track queued work through eventual delivery | 297 |
+| [`$loopeng-output-cutoff`](../skills/loopeng-output-cutoff/SKILL.md) | Detect destructive response truncation | 297 |
+| [`$loopeng-prefetch-value`](../skills/loopeng-prefetch-value/SKILL.md) | Measure speculative reads and wasted work | 297 |
+| [`$loopeng-tool-join`](../skills/loopeng-tool-join/SKILL.md) | Join concurrent tool results by request ID | 297 |
+| [`$loopeng-cross-format`](../skills/loopeng-cross-format/SKILL.md) | Check consistency across text, tables and charts | 298 |
+| [`$loopeng-decision-explanation`](../skills/loopeng-decision-explanation/SKILL.md) | Explain an agent outcome from observable evidence | 298 |
+| [`$loopeng-detail-disclosure`](../skills/loopeng-detail-disclosure/SKILL.md) | Test summary drill-down against source evidence | 298 |
+| [`$loopeng-preference-learning`](../skills/loopeng-preference-learning/SKILL.md) | Separate temporary choices from learned defaults | 298 |
+| [`$loopeng-session-restore`](../skills/loopeng-session-restore/SKILL.md) | Test context persistence across session boundaries | 298 |
